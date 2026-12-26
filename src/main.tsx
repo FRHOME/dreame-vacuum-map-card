@@ -10,7 +10,8 @@ import styles from './styles.scss?inline';
 // Attach logger controls to window for dev tools access
 attachLoggerToWindow();
 
-const CARD_TAG = 'dreame-vacuum-map-card';
+const CARD_TAG = 'dreame-vacuum-map-card-frhome';
+const LEGACY_CARD_TAG = 'dreame-vacuum-map-card';
 
 interface ConfigFormField {
   name: keyof HassConfig;
@@ -175,6 +176,9 @@ class DreameVacuumMapCard extends HTMLElement {
 if (!customElements.get(CARD_TAG)) {
   customElements.define(CARD_TAG, DreameVacuumMapCard);
 }
+if (!customElements.get(LEGACY_CARD_TAG)) {
+  customElements.define(LEGACY_CARD_TAG, class extends DreameVacuumMapCard {});
+}
 
 declare global {
   interface Window {
@@ -182,6 +186,7 @@ declare global {
       type: string;
       name: string;
       description: string;
+      documentationURL?: string;
     }>;
   }
 }
@@ -191,11 +196,13 @@ window.customCards = window.customCards || [];
 if (!window.customCards.some((card) => card.type === CARD_TAG)) {
   window.customCards.push({
     type: CARD_TAG,
-    name: 'Dreame Vacuum Map Card',
-    description: 'Custom vacuum map card for Dreame vacuum cleaners',
+    name: 'Dreame Vacuum Map Card (FRHOME)',
+    description:
+      'FRHOME edition for Dreame L40 Ultra AE: per-room settings, Go-To, AI obstacles, history, multi-floor & dock status',
+    documentationURL: 'https://github.com/FRHOME/dreame-vacuum-map-card',
   });
 }
 
-logger.info('Dreame Vacuum Map Card (React) loaded');
+logger.info('Dreame Vacuum Map Card (FRHOME) loaded');
 
 export default DreameVacuumMapCard;
