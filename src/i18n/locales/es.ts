@@ -40,6 +40,9 @@ export const es: Translation = {
     spot_overlay_add: 'Toca el mapa para añadir otro punto. Toca un marcador para eliminarlo.',
     clear_spots: 'Borrar todos los puntos',
     remove_spot: 'Eliminar punto',
+    clear_goto: 'Clear target',
+    goto_overlay_create: 'Tap the map to choose a destination point',
+    goto_overlay_ready: 'Tap the map to move the destination, or press Go To',
     switch_to_list: 'Cambiar a vista de lista',
     switch_to_map: 'Cambiar a vista de mapa',
     room_list_overlay: 'Toque las habitaciones para seleccionarlas para la limpieza',
@@ -57,6 +60,7 @@ export const es: Translation = {
     all: 'Todo',
     zone: 'Zona',
     spot: 'Punto',
+    goto: 'Go To',
   },
 
   // Action Buttons
@@ -68,6 +72,7 @@ export const es: Translation = {
     select_rooms: 'Seleccionar Habitaciones',
     zone_clean: 'Limpiar Zona',
     spot_clean: 'Limpiar puntos',
+    goto: 'Go to Point',
     pause: 'Pausar',
     resume: 'Reanudar',
     stop: 'Detener',
@@ -97,6 +102,10 @@ export const es: Translation = {
     cannot_determine_map: 'No se pueden determinar las dimensiones del mapa',
     select_zone_first: 'Por favor, seleccione una zona en el mapa',
     select_spot_first: 'Selecciona un punto en el mapa',
+    starting_goto: 'Sending vacuum to destination',
+    select_goto_first: 'Please select a destination point on the map',
+    obstacle_ignored: 'Obstacle marked as ignored',
+    obstacle_unignored: 'Obstacle no longer ignored',
   },
 
   // Room Selection Display
@@ -142,6 +151,7 @@ export const es: Translation = {
     action_failed: 'La acción ha fallado. Inténtelo de nuevo.',
     delete_confirmation: '¿Eliminar “{{name}}”? Esta acción no se puede deshacer.',
     unavailable: 'Los accesos directos no están disponibles mientras el robot está desconectado.',
+    reload: 'Reload shortcuts',
   },
 
   dock_popup: {
@@ -151,6 +161,10 @@ export const es: Translation = {
     used_water_tank: 'Depósito de agua sucia',
     dust_bag: 'Bolsa de polvo',
     detergent: 'Detergente',
+    hot_water: 'Hot Water',
+    base_status: 'Base Station',
+    drainage: 'Drainage',
+    drying_status: 'Drying: {{progress}}% · {{minutes}} min left',
   },
 
   // Custom Mode
@@ -200,6 +214,13 @@ export const es: Translation = {
     select_room: 'Seleccionar habitación',
     settings_for: 'Ajustes de {{room}}',
     no_rooms: 'No hay habitaciones disponibles',
+    cleaning_order: 'Cleaning Order',
+    floor_material: 'Floor Material',
+    floor_direction: 'Floor Direction',
+    visibility: 'Visibility',
+    rename_room: 'Rename room',
+    show_hidden_rooms: 'Show hidden rooms ({{count}})',
+    hide_hidden_rooms: 'Hide hidden rooms',
   },
 
   // CleanGenius Mode
@@ -214,9 +235,29 @@ export const es: Translation = {
     status: 'Estado',
     area: 'Área',
     time: 'Tiempo',
+    alert_problem: 'Vacuum reported a problem',
+    alert_maintenance: 'Maintenance required',
+    drying_progress: 'Drying {{progress}}% · {{minutes}} min left',
   },
 
   // Units
+  obstacles: {
+    show: 'Show AI obstacles',
+    hide: 'Hide AI obstacles',
+    ignore: 'Ignore obstacle',
+    unignore: 'Stop ignoring obstacle',
+  },
+
+  history: {
+    title: 'Cleaning History',
+    count: '{{count}} sessions',
+    empty: 'No cleaning history available yet',
+    completed: 'Completed',
+    interrupted: 'Interrupted',
+    show_map: 'Show map',
+    hide_map: 'Hide map',
+  },
+
   units: {
     square_meters: 'm²',
     minutes: 'min',
@@ -318,6 +359,7 @@ export const es: Translation = {
       title: 'Volumen y sonido',
       volume: 'Volumen',
       test_sound: 'Localizar',
+      locate_desc: 'Play a sound to find the robot',
       muted: 'Silenciado',
       voice_assistant: 'Asistente de voz',
       voice_assistant_desc: 'Habilitar anuncios y retroalimentación por voz',
@@ -365,6 +407,8 @@ export const es: Translation = {
       auto_mount_mop_desc: 'Montar automáticamente la almohadilla de mopa',
       auto_recleaning: 'Re-limpieza auto',
       auto_recleaning_desc: 'Volver a limpiar áreas perdidas automáticamente',
+      dynamic_obstacle_cleaning: 'Dynamic Obstacle Cleaning',
+      dynamic_obstacle_cleaning_desc: 'Re-clean areas previously blocked by temporary obstacles',
       recleaning_off: 'Desactivado',
       recleaning_in_deep_mode: 'En modo profundo',
       recleaning_in_all_modes: 'En todos los modos',
@@ -521,6 +565,11 @@ export const es: Translation = {
       mapping_actions: 'Acciones de mapeo',
       start_mapping: 'Iniciar mapeo',
       start_fast_mapping: 'Mapeo rápido',
+      backup_saved_map: 'Backup Map',
+      backup_saved_map_desc: 'Back up the current map to the cloud',
+      saved_maps: 'Saved Maps',
+      active: 'Active',
+      restore: 'Restore',
     },
   },
 };

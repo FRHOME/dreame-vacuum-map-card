@@ -1,4 +1,4 @@
-import { Map, List, Plus, Minus, RotateCcw, Lock, LockOpen } from 'lucide-react';
+import { Map, List, Plus, Minus, RotateCcw, Lock, LockOpen, AlertCircle } from 'lucide-react';
 import type { RoomViewMode } from '@/types/homeassistant';
 import { useTranslation } from '@/hooks';
 
@@ -10,6 +10,9 @@ interface MapControlsProps {
   onZoomReset: () => void;
   showViewToggle?: boolean;
   showZoomControls?: boolean;
+  showObstaclesToggle?: boolean;
+  obstaclesVisible?: boolean;
+  onToggleObstacles?: () => void;
   isMapLocked: boolean;
   onToggleLock: () => void;
 }
@@ -22,6 +25,9 @@ export function MapControls({
   onZoomReset,
   showViewToggle = false,
   showZoomControls = true,
+  showObstaclesToggle = false,
+  obstaclesVisible = false,
+  onToggleObstacles,
   isMapLocked,
   onToggleLock,
 }: MapControlsProps) {
@@ -32,12 +38,23 @@ export function MapControls({
   const ViewIcon = isMapView ? List : Map;
   const lockLabel = isMapLocked ? t('vacuum_map.unlock_map') : t('vacuum_map.lock_map');
   const LockIcon = isMapLocked ? Lock : LockOpen;
+  const obstaclesLabel = obstaclesVisible ? t('obstacles.hide') : t('obstacles.show');
 
   return (
     <div className="map-controls">
       {showViewToggle && onViewToggle && (
         <button className="map-controls__button" onClick={onViewToggle} aria-label={viewLabel} title={viewLabel}>
           <ViewIcon size={18} />
+        </button>
+      )}
+      {showObstaclesToggle && onToggleObstacles && !isListView && (
+        <button
+          className={`map-controls__button${obstaclesVisible ? ' map-controls__button--locked' : ''}`}
+          onClick={onToggleObstacles}
+          aria-label={obstaclesLabel}
+          title={obstaclesLabel}
+        >
+          <AlertCircle size={16} />
         </button>
       )}
       {showZoomControls && !isMapLocked && !isListView && (

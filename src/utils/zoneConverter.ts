@@ -156,3 +156,20 @@ export function buildCleanSpotPayload(
 
   return { ok: true, points };
 }
+
+export type GotoPayload =
+  | { ok: true; x: number; y: number }
+  | { ok: false; reason: Exclude<ZoneConversionFailure, 'unsafe_zone'> };
+
+export function buildGotoPayload(
+  target: Spot,
+  transform: MapTransform | null,
+  imageWidth: number,
+  imageHeight: number
+): GotoPayload {
+  const result = buildCleanSpotPayload([target], transform, imageWidth, imageHeight);
+  if (!result.ok) return result;
+  const first = result.points[0];
+  if (!first) return { ok: false, reason: 'invalid_coordinates' };
+  return { ok: true, x: first[0], y: first[1] };
+}

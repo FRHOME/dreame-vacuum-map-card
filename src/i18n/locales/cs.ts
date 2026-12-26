@@ -39,6 +39,9 @@ export const cs: Translation = {
     spot_overlay_add: 'Klepněte na mapu, abyste přidali další bod. Klepnutím na značku ho odeberete.',
     clear_spots: 'Vymazat všechny body',
     remove_spot: 'Odebrat bod',
+    clear_goto: 'Clear target',
+    goto_overlay_create: 'Tap the map to choose a destination point',
+    goto_overlay_ready: 'Tap the map to move the destination, or press Go To',
     switch_to_list: 'Přepnout na seznam',
     switch_to_map: 'Přepnout na mapu',
     room_list_overlay: 'Klepnutím vyberete místnosti k úklidu',
@@ -56,6 +59,7 @@ export const cs: Translation = {
     all: 'Vše',
     zone: 'Zóna',
     spot: 'Bod',
+    goto: 'Go To',
   },
 
   // Action Buttons
@@ -67,6 +71,7 @@ export const cs: Translation = {
     select_rooms: 'Vybrat místnosti',
     zone_clean: 'Úklid zóny',
     spot_clean: 'Úklid bodu',
+    goto: 'Go to Point',
     pause: 'Pozastavit',
     resume: 'Pokračovat',
     stop: 'Zastavit',
@@ -96,6 +101,10 @@ export const cs: Translation = {
     cannot_determine_map: 'Nelze určit rozměry mapy',
     select_zone_first: 'Nejprve vyberte zónu na mapě',
     select_spot_first: 'Nejprve vyberte bod na mapě',
+    starting_goto: 'Sending vacuum to destination',
+    select_goto_first: 'Please select a destination point on the map',
+    obstacle_ignored: 'Obstacle marked as ignored',
+    obstacle_unignored: 'Obstacle no longer ignored',
   },
 
   // Room Selection Display
@@ -140,6 +149,7 @@ export const cs: Translation = {
     action_failed: 'Akce zkratky se nezdařila. Zkuste to znovu.',
     delete_confirmation: 'Odstranit „{{name}}“? Tuto akci nelze vrátit.',
     unavailable: 'Zkratky nejsou dostupné, když je vysavač offline.',
+    reload: 'Reload shortcuts',
   },
 
   dock_popup: {
@@ -149,6 +159,10 @@ export const cs: Translation = {
     used_water_tank: 'Nádrž na použitou vodu',
     dust_bag: 'Prachový sáček',
     detergent: 'Čisticí prostředek',
+    hot_water: 'Hot Water',
+    base_status: 'Base Station',
+    drainage: 'Drainage',
+    drying_status: 'Drying: {{progress}}% · {{minutes}} min left',
   },
 
   // Custom Mode
@@ -196,6 +210,13 @@ export const cs: Translation = {
     select_room: 'Vybrat místnost',
     settings_for: 'Nastavení místnosti {{room}}',
     no_rooms: 'Nejsou k dispozici žádné místnosti',
+    cleaning_order: 'Cleaning Order',
+    floor_material: 'Floor Material',
+    floor_direction: 'Floor Direction',
+    visibility: 'Visibility',
+    rename_room: 'Rename room',
+    show_hidden_rooms: 'Show hidden rooms ({{count}})',
+    hide_hidden_rooms: 'Hide hidden rooms',
   },
 
   // CleanGenius Mode
@@ -210,9 +231,29 @@ export const cs: Translation = {
     status: 'Stav',
     area: 'Plocha',
     time: 'Čas',
+    alert_problem: 'Vacuum reported a problem',
+    alert_maintenance: 'Maintenance required',
+    drying_progress: 'Drying {{progress}}% · {{minutes}} min left',
   },
 
   // Units
+  obstacles: {
+    show: 'Show AI obstacles',
+    hide: 'Hide AI obstacles',
+    ignore: 'Ignore obstacle',
+    unignore: 'Stop ignoring obstacle',
+  },
+
+  history: {
+    title: 'Cleaning History',
+    count: '{{count}} sessions',
+    empty: 'No cleaning history available yet',
+    completed: 'Completed',
+    interrupted: 'Interrupted',
+    show_map: 'Show map',
+    hide_map: 'Hide map',
+  },
+
   units: {
     square_meters: 'm²',
     minutes: 'min',
@@ -314,6 +355,7 @@ export const cs: Translation = {
       title: 'Hlasitost a zvuk',
       volume: 'Hlasitost',
       test_sound: 'Najít',
+      locate_desc: 'Play a sound to find the robot',
       muted: 'Ztlumeno',
       voice_assistant: 'Hlasový asistent',
       voice_assistant_desc: 'Povolit hlasová oznámení a zpětnou vazbu',
@@ -361,6 +403,8 @@ export const cs: Translation = {
       auto_mount_mop_desc: 'Automaticky nasadit mopovací podložku, když je potřeba',
       auto_recleaning: 'Automatický opakovaný úklid',
       auto_recleaning_desc: 'Automaticky znovu uklidit vynechané oblasti',
+      dynamic_obstacle_cleaning: 'Dynamic Obstacle Cleaning',
+      dynamic_obstacle_cleaning_desc: 'Re-clean areas previously blocked by temporary obstacles',
       recleaning_off: 'Vypnuto',
       recleaning_in_deep_mode: 'V hloubkovém režimu',
       recleaning_in_all_modes: 'Ve všech režimech',
@@ -517,6 +561,11 @@ export const cs: Translation = {
       mapping_actions: 'Akce mapování',
       start_mapping: 'Spustit mapování',
       start_fast_mapping: 'Rychlé mapování',
+      backup_saved_map: 'Backup Map',
+      backup_saved_map_desc: 'Back up the current map to the cloud',
+      saved_maps: 'Saved Maps',
+      active: 'Active',
+      restore: 'Restore',
     },
   },
 };

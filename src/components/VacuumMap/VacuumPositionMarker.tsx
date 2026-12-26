@@ -15,8 +15,7 @@ interface VacuumPositionMarkerProps {
 }
 
 /**
- * Renders a vacuum robot marker on the map at the current position
- * Uses SVG with viewBox to scale properly with the map image
+ * Renders a vacuum robot marker on the map at the current position and heading angle.
  */
 export function VacuumPositionMarker({
   position,
@@ -25,12 +24,25 @@ export function VacuumPositionMarker({
   imageHeight,
   isCleaning = false,
 }: VacuumPositionMarkerProps) {
-  const mapPosition = useMemo(() => {
-    return transform.vacuumToMap({ x: position.x, y: position.y });
-  }, [position.x, position.y, transform]);
+  const { mapPosition, headingDeg } = useMemo(() => {
+    const center = transform.vacuumToMap({ x: position.x, y: position.y });
+    let angle: number | null = null;
+    if (typeof position.a === 'number' && Number.isFinite(position.a)) {
+      const rad = (position.a * Math.PI) / 180;
+      const tip = transform.vacuumToMap({
+        x: position.x + Math.cos(rad) * 100,
+        y: position.y + Math.sin(rad) * 100,
+      });
+      const dx = tip.x - center.x;
+      const dy = tip.y - center.y;
+      if (Math.hypot(dx, dy) > 1e-6) {
+        angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+      }
+    }
+    return { mapPosition: center, headingDeg: angle };
+  }, [position.x, position.y, position.a, transform]);
 
-  // Size of the marker relative to the map (the icon is 24x24 in its viewBox)
-  const iconSize = Math.max(imageWidth, imageHeight) * 0.05; // 5% of map size
+  const iconSize = Math.max(imageWidth, imageHeight) * 0.05;
   const halfSize = iconSize / 2;
 
   return (
@@ -39,12 +51,20 @@ export function VacuumPositionMarker({
       viewBox={`0 0 ${imageWidth} ${imageHeight}`}
       preserveAspectRatio="xMidYMid meet"
     >
-      <g transform={`translate(${mapPosition.x - halfSize}, ${mapPosition.y - halfSize})`}>
-        {/* Background circle for better visibility */}
-        <circle cx={halfSize} cy={halfSize} r={halfSize * 0.9} className="vacuum-position-marker__bg" />
-        {/* MDI robot-vacuum icon scaled to iconSize */}
-        <g transform={`scale(${iconSize / 24})`}>
-          <path d={ROBOT_VACUUM_PATH} className="vacuum-position-marker__icon" />
+      <g transform={`translate(${mapPosition.x}, ${mapPosition.y})`}>
+        {headingDeg !== null && (
+          <g transform={`rotate(${headingDeg})`}>
+            <polygon
+              className="vacuum-position-marker__heading"
+              points={`${halfSize * 1.45},0 ${halfSize * 0.85},${-halfSize * 0.42} ${halfSize * 0.85},${halfSize * 0.42}`}
+            />
+          </g>
+        )}
+        <g transform={`translate(${-halfSize}, ${-halfSize})`}>
+          <circle cx={halfSize} cy={halfSize} r={halfSize * 0.9} className="vacuum-position-marker__bg" />
+          <g transform={`scale(${iconSize / 24})`}>
+            <path d={ROBOT_VACUUM_PATH} className="vacuum-position-marker__icon" />
+          </g>
         </g>
       </g>
     </svg>

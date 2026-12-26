@@ -1,9 +1,9 @@
 import { SegmentedControl } from '@/components/common';
 import { useTranslation, getEntityState, readSelectEntity } from '@/hooks';
-import { useEntityLabel } from '@/hooks/useEntityLabel';
-import { useDeviceEntities, useHass } from '@/contexts';
+import { useEntityLabel, useIntegrationTranslations } from '@/hooks/useEntityLabel';
+import { useDeviceEntities, useEntity, useHass } from '@/contexts';
 import type { EntityDefinition } from '@/config/entity-ui-mapping';
-import { formatSelectOptionLabel } from '@/utils';
+import { resolveSelectOptionLabel } from '@/i18n/integrationTranslations';
 
 interface EntitySelectProps {
   definition: EntityDefinition;
@@ -14,28 +14,42 @@ interface EntitySelectProps {
 export function EntitySelect({ definition, isChild = false, label }: EntitySelectProps) {
   const { t } = useTranslation();
   const entityLabel = useEntityLabel(definition, label);
+  const resources = useIntegrationTranslations();
   const hass = useHass();
+  const vacuumEntity = useEntity();
   const { get } = useDeviceEntities();
   const entityId = get(definition.platform, definition.key);
   const selectState = getEntityState(hass, entityId);
   const { value, options } = readSelectEntity(selectState.entity);
 
-  function handleChange(value: string): void {
+  function handleChange(nextValue: string): void {
     if (!entityId) return;
     hass.callService('select', 'select_option', {
       entity_id: entityId,
-      option: value,
+      option: nextValue,
     });
   }
 
-  if (!entityId || selectState.disabled || options.length === 0) return null;
+  if (!entityId || selectState.disabled) return null;
 
-  const currentValue = value ?? '';
+  const fallbackAttr = vacuumEntity.attributes[definition.key];
+  const fallbackValue =
+    typeof fallbackAttr === 'string' && fallbackAttr.trim().length > 0
+      ? fallbackAttr
+      : typeof fallbackAttr === 'number' && Number.isFinite(fallbackAttr)
+        ? String(fallbackAttr)
+        : '';
+
+  const effectiveOptions = options.length > 0 ? options : fallbackValue ? [fallbackValue] : [];
+  if (effectiveOptions.length === 0) return null;
+
+  const currentValue = value ?? fallbackValue;
+  const isDisabled = selectState.unavailable || options.length === 0;
 
   if (definition.useSegmentedControl) {
-    const segmentOptions = options.map((option) => ({
+    const segmentOptions = effectiveOptions.map((option) => ({
       value: option,
-      label: formatSelectOptionLabel(option),
+      label: resolveSelectOptionLabel(resources, definition.key, option),
     }));
 
     return (
@@ -46,12 +60,7 @@ export function EntitySelect({ definition, isChild = false, label }: EntitySelec
             <span className="entity-item__description">{t(definition.descriptionKey)}</span>
           )}
         </div>
-        <SegmentedControl
-          options={segmentOptions}
-          value={currentValue}
-          onChange={handleChange}
-          disabled={selectState.unavailable}
-        />
+        <SegmentedControl options={segmentOptions} value={currentValue} onChange={handleChange} disabled={isDisabled} />
       </div>
     );
   }
@@ -65,12 +74,12 @@ export function EntitySelect({ definition, isChild = false, label }: EntitySelec
       <select
         className="entity-item__select"
         value={currentValue}
-        disabled={selectState.unavailable}
+        disabled={isDisabled}
         onChange={(e) => handleChange(e.target.value)}
       >
-        {options.map((option) => (
+        {effectiveOptions.map((option) => (
           <option key={option} value={option}>
-            {formatSelectOptionLabel(option)}
+            {resolveSelectOptionLabel(resources, definition.key, option)}
           </option>
         ))}
       </select>

@@ -40,6 +40,9 @@ export const lt: Translation = {
     spot_overlay_add: 'Palieskite žemėlapį, kad pridėtumėte dar vieną tašką. Palieskite žymeklį, kad jį pašalintumėte.',
     clear_spots: 'Išvalyti visus taškus',
     remove_spot: 'Pašalinti tašką',
+    clear_goto: 'Clear target',
+    goto_overlay_create: 'Tap the map to choose a destination point',
+    goto_overlay_ready: 'Tap the map to move the destination, or press Go To',
     switch_to_list: 'Perjungti į sąrašo rodinį',
     switch_to_map: 'Perjungti į žemėlapio rodinį',
     room_list_overlay: 'Bakstelk ant kambarių, kad pasirinktum juos valymui',
@@ -57,6 +60,7 @@ export const lt: Translation = {
     all: 'Viskas',
     zone: 'Zona',
     spot: 'Taškas',
+    goto: 'Go To',
   },
 
   // Action Buttons
@@ -68,6 +72,7 @@ export const lt: Translation = {
     select_rooms: 'Pasirinkti kambarius',
     zone_clean: 'Zonų valymas',
     spot_clean: 'Taškų valymas',
+    goto: 'Go to Point',
     pause: 'Pauzė',
     resume: 'Tęsti',
     stop: 'Sustabdyti',
@@ -97,6 +102,10 @@ export const lt: Translation = {
     cannot_determine_map: 'Nepavyko nustatyti žemėlapio matmenų',
     select_zone_first: 'Pirmiausia pažymėkite zoną žemėlapyje',
     select_spot_first: 'Pirmiausia pažymėkite tašką žemėlapyje',
+    starting_goto: 'Sending vacuum to destination',
+    select_goto_first: 'Please select a destination point on the map',
+    obstacle_ignored: 'Obstacle marked as ignored',
+    obstacle_unignored: 'Obstacle no longer ignored',
   },
 
   // Room Selection Display
@@ -142,6 +151,7 @@ export const lt: Translation = {
     action_failed: 'Greitojo nustatymo veiksmo atlikti nepavyko. Bandykite dar kartą.',
     delete_confirmation: 'Ištrinti „{{name}}“? Šio veiksmo negalima anuliuoti.',
     unavailable: 'Greitieji nustatymai nepasiekiami, kai siurblys neprisijungęs.',
+    reload: 'Reload shortcuts',
   },
 
   dock_popup: {
@@ -151,6 +161,10 @@ export const lt: Translation = {
     used_water_tank: 'Nešvaraus vandens bakas',
     dust_bag: 'Dulkių maišelis',
     detergent: 'Ploviklis',
+    hot_water: 'Hot Water',
+    base_status: 'Base Station',
+    drainage: 'Drainage',
+    drying_status: 'Drying: {{progress}}% · {{minutes}} min left',
   },
 
   // Custom Mode
@@ -200,6 +214,13 @@ export const lt: Translation = {
     select_room: 'Pasirinkti kambarį',
     settings_for: 'Kambario „{{room}}“ nustatymai',
     no_rooms: 'Nėra pasiekiamų kambarių',
+    cleaning_order: 'Cleaning Order',
+    floor_material: 'Floor Material',
+    floor_direction: 'Floor Direction',
+    visibility: 'Visibility',
+    rename_room: 'Rename room',
+    show_hidden_rooms: 'Show hidden rooms ({{count}})',
+    hide_hidden_rooms: 'Hide hidden rooms',
   },
 
   // CleanGenius Mode
@@ -214,9 +235,29 @@ export const lt: Translation = {
     status: 'Būsena',
     area: 'Plotas',
     time: 'Laikas',
+    alert_problem: 'Vacuum reported a problem',
+    alert_maintenance: 'Maintenance required',
+    drying_progress: 'Drying {{progress}}% · {{minutes}} min left',
   },
 
   // Units
+  obstacles: {
+    show: 'Show AI obstacles',
+    hide: 'Hide AI obstacles',
+    ignore: 'Ignore obstacle',
+    unignore: 'Stop ignoring obstacle',
+  },
+
+  history: {
+    title: 'Cleaning History',
+    count: '{{count}} sessions',
+    empty: 'No cleaning history available yet',
+    completed: 'Completed',
+    interrupted: 'Interrupted',
+    show_map: 'Show map',
+    hide_map: 'Hide map',
+  },
+
   units: {
     square_meters: 'm²',
     minutes: 'min.',
@@ -317,6 +358,7 @@ export const lt: Translation = {
       title: 'Garsas ir signalai',
       volume: 'Garsumas',
       test_sound: 'Surasti įrenginį',
+      locate_desc: 'Play a sound to find the robot',
       muted: 'Nutildyta',
       voice_assistant: 'Balso asistentas',
       voice_assistant_desc: 'Įjungti garsinius pranešimus ir grįžtamąjį ryšį',
@@ -364,6 +406,8 @@ export const lt: Translation = {
       auto_mount_mop_desc: 'Automatiškai uždėti mopo padą, kai to reikia',
       auto_recleaning: 'Automatinis pervalymas',
       auto_recleaning_desc: 'Automatiškai pervalyti praleistas vietas',
+      dynamic_obstacle_cleaning: 'Dynamic Obstacle Cleaning',
+      dynamic_obstacle_cleaning_desc: 'Re-clean areas previously blocked by temporary obstacles',
       recleaning_off: 'Išjungta',
       recleaning_in_deep_mode: 'Giliuoju režimu',
       recleaning_in_all_modes: 'Visais režimais',
@@ -520,6 +564,11 @@ export const lt: Translation = {
       mapping_actions: 'Žemėlapio veiksmai',
       start_mapping: 'Pradėti žemėlapio sudarymą',
       start_fast_mapping: 'Greitas žemėlapio sudarymas',
+      backup_saved_map: 'Backup Map',
+      backup_saved_map_desc: 'Back up the current map to the cloud',
+      saved_maps: 'Saved Maps',
+      active: 'Active',
+      restore: 'Restore',
     },
   },
 };

@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 import type { Hass, CleaningSelectionMode, Spot, Zone, StopAction } from '@/types/homeassistant';
 import type { MapTransform } from '@/utils/mapTransform';
 import { useTranslation } from './useTranslation';
-import { buildCleanSpotPayload, buildCleanZonePayload } from '@/utils/zoneConverter';
+import { buildCleanSpotPayload, buildCleanZonePayload, buildGotoPayload } from '@/utils/zoneConverter';
 import { logger } from '@/utils/logger';
 
 interface VacuumServicesParams {
@@ -245,6 +245,67 @@ export function useVacuumServices({
     [hass, entityId, mapEntityId, mapTransform, onSuccess, onError, t]
   );
 
+  const handleGoto = useCallback(
+    async (target: Spot | null, imageWidth: number, imageHeight: number): Promise<boolean> => {
+      if (!target) {
+        onError?.(t('toast.select_goto_first'));
+        return false;
+      }
+
+      const conversion = buildGotoPayload(target, mapTransform, imageWidth, imageHeight);
+      if (!conversion.ok) {
+        logger.warn('Vacuum', 'Go-to conversion blocked', {
+          reason: conversion.reason,
+          mapEntityId,
+          transformSource: mapTransform?.source,
+        });
+        onError?.(t('errors.map_transform_unavailable'));
+        return false;
+      }
+
+      const success = await safeCallService(
+        hass,
+        'dreame_vacuum',
+        'vacuum_goto',
+        {
+          entity_id: entityId,
+          x: conversion.x,
+          y: conversion.y,
+        },
+        onError,
+        t('errors.service_call_failed')
+      );
+      if (success) {
+        onSuccess?.(t('toast.starting_goto'));
+      }
+      return success;
+    },
+    [hass, entityId, mapEntityId, mapTransform, onSuccess, onError, t]
+  );
+
+  const handleSetObstacleIgnore = useCallback(
+    async (x: number, y: number, ignored: boolean): Promise<boolean> => {
+      const success = await safeCallService(
+        hass,
+        'dreame_vacuum',
+        'vacuum_set_obstacle_ignore',
+        {
+          entity_id: entityId,
+          x,
+          y,
+          obstacle_ignored: ignored,
+        },
+        onError,
+        t('errors.service_call_failed')
+      );
+      if (success) {
+        onSuccess?.(ignored ? t('toast.obstacle_ignored') : t('toast.obstacle_unignored'));
+      }
+      return success;
+    },
+    [hass, entityId, onSuccess, onError, t]
+  );
+
   const handleClean = useCallback(
     async (
       mode: CleaningSelectionMode,
@@ -300,6 +361,8 @@ export function useVacuumServices({
     handleCleanSegments,
     handleCleanZone,
     handleCleanSpots,
+    handleGoto,
+    handleSetObstacleIgnore,
     handleClean,
   };
 }

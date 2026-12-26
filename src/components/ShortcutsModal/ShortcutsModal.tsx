@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { ArrowLeft, MoreVertical, Pencil, Play, Trash2 } from 'lucide-react';
+import { ArrowLeft, MoreVertical, Pencil, Play, RefreshCw, Trash2 } from 'lucide-react';
 import { Modal } from '@/components/common';
 import { useTranslation } from '@/hooks/useTranslation';
 import { getEntityState } from '@/hooks';
-import { useEntity, useHass } from '@/contexts';
+import { useDeviceEntities, useEntity, useHass } from '@/contexts';
 import { parseShortcuts, type ShortcutData } from './shortcutUtils';
 
 interface ShortcutsModalProps {
@@ -17,7 +17,10 @@ export function ShortcutsModal({ opened, onClose }: ShortcutsModalProps) {
   const { t } = useTranslation();
   const entity = useEntity();
   const hass = useHass();
+  const { get } = useDeviceEntities();
   const shortcuts = parseShortcuts(entity.attributes.shortcuts);
+  const reloadButtonId = get('button', 'reload_shortcuts');
+  const reloadButtonState = getEntityState(hass, reloadButtonId);
   const [view, setView] = useState<ShortcutView>('list');
   const [selectedShortcut, setSelectedShortcut] = useState<ShortcutData | null>(null);
   const [activeMenuId, setActiveMenuId] = useState<number | null>(null);
@@ -139,6 +142,19 @@ export function ShortcutsModal({ opened, onClose }: ShortcutsModalProps) {
     }
   };
 
+  const handleReload = async (): Promise<void> => {
+    if (!reloadButtonId || reloadButtonState.unavailable || pending) return;
+    setPending(true);
+    setError(null);
+    try {
+      await hass.callService('button', 'press', { entity_id: reloadButtonId });
+    } catch {
+      setError(t('shortcuts.action_failed'));
+    } finally {
+      setPending(false);
+    }
+  };
+
   const title = view === 'list' ? t('shortcuts.title') : t(`shortcuts.${view}`);
   const trimmedName = shortcutName.trim();
   const renameDisabled =
@@ -159,12 +175,24 @@ export function ShortcutsModal({ opened, onClose }: ShortcutsModalProps) {
               <ArrowLeft />
             </button>
           )}
-          <div>
+          <div className="shortcuts-modal__header-title">
             <h2 className="shortcuts-modal__title">{title}</h2>
             {view === 'list' && shortcuts.length > 0 && (
               <p className="shortcuts-modal__count">{t('shortcuts.count', { count: shortcuts.length })}</p>
             )}
           </div>
+          {view === 'list' && reloadButtonId && (
+            <button
+              type="button"
+              className="shortcuts-modal__reload"
+              onClick={() => void handleReload()}
+              disabled={pending || reloadButtonState.unavailable}
+              aria-label={t('shortcuts.reload')}
+              title={t('shortcuts.reload')}
+            >
+              <RefreshCw />
+            </button>
+          )}
         </header>
 
         {view === 'list' && shortcuts.length === 0 ? (

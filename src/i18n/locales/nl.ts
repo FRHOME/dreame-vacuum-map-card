@@ -40,6 +40,9 @@ export const nl: Translation = {
     spot_overlay_add: 'Tik op de kaart om nog een punt toe te voegen. Tik op een markering om deze te verwijderen.',
     clear_spots: 'Alle punten wissen',
     remove_spot: 'Punt verwijderen',
+    clear_goto: 'Clear target',
+    goto_overlay_create: 'Tap the map to choose a destination point',
+    goto_overlay_ready: 'Tap the map to move the destination, or press Go To',
     switch_to_list: 'Naar lijstweergave',
     switch_to_map: 'Naar kaartweergave',
     room_list_overlay: 'Tik op kamers om te selecteren voor reiniging',
@@ -57,6 +60,7 @@ export const nl: Translation = {
     all: 'Alles',
     zone: 'Zone',
     spot: 'Punt',
+    goto: 'Go To',
   },
 
   // Actieknoppen
@@ -68,6 +72,7 @@ export const nl: Translation = {
     select_rooms: 'Kamers Selecteren',
     zone_clean: 'Zone Reinigen',
     spot_clean: 'Punten reinigen',
+    goto: 'Go to Point',
     pause: 'Pauze',
     resume: 'Hervatten',
     stop: 'Stop',
@@ -97,6 +102,10 @@ export const nl: Translation = {
     cannot_determine_map: 'Kan afmetingen van de kaart niet bepalen',
     select_zone_first: 'Selecteer eerst een zone op de kaart',
     select_spot_first: 'Selecteer een punt op de kaart',
+    starting_goto: 'Sending vacuum to destination',
+    select_goto_first: 'Please select a destination point on the map',
+    obstacle_ignored: 'Obstacle marked as ignored',
+    obstacle_unignored: 'Obstacle no longer ignored',
   },
 
   // Kamer Selectie Weergave
@@ -141,6 +150,7 @@ export const nl: Translation = {
     action_failed: 'De actie is mislukt. Probeer het opnieuw.',
     delete_confirmation: '“{{name}}” verwijderen? Dit kan niet ongedaan worden gemaakt.',
     unavailable: 'Snelkoppelingen zijn niet beschikbaar wanneer de stofzuiger offline is.',
+    reload: 'Reload shortcuts',
   },
 
   dock_popup: {
@@ -150,6 +160,10 @@ export const nl: Translation = {
     used_water_tank: 'Vuilwatertank',
     dust_bag: 'Stofzak',
     detergent: 'Reinigingsmiddel',
+    hot_water: 'Hot Water',
+    base_status: 'Base Station',
+    drainage: 'Drainage',
+    drying_status: 'Drying: {{progress}}% · {{minutes}} min left',
   },
 
   // Aangepaste Modus
@@ -199,6 +213,13 @@ export const nl: Translation = {
     select_room: 'Selecteer kamer',
     settings_for: '{{room}} instellingen',
     no_rooms: 'Geen kamers beschikbaar',
+    cleaning_order: 'Cleaning Order',
+    floor_material: 'Floor Material',
+    floor_direction: 'Floor Direction',
+    visibility: 'Visibility',
+    rename_room: 'Rename room',
+    show_hidden_rooms: 'Show hidden rooms ({{count}})',
+    hide_hidden_rooms: 'Hide hidden rooms',
   },
 
   // CleanGenius Modus
@@ -213,9 +234,29 @@ export const nl: Translation = {
     status: 'Status',
     area: 'Oppervlak',
     time: 'Tijd',
+    alert_problem: 'Vacuum reported a problem',
+    alert_maintenance: 'Maintenance required',
+    drying_progress: 'Drying {{progress}}% · {{minutes}} min left',
   },
 
   // Units
+  obstacles: {
+    show: 'Show AI obstacles',
+    hide: 'Hide AI obstacles',
+    ignore: 'Ignore obstacle',
+    unignore: 'Stop ignoring obstacle',
+  },
+
+  history: {
+    title: 'Cleaning History',
+    count: '{{count}} sessions',
+    empty: 'No cleaning history available yet',
+    completed: 'Completed',
+    interrupted: 'Interrupted',
+    show_map: 'Show map',
+    hide_map: 'Hide map',
+  },
+
   units: {
     square_meters: 'm²',
     minutes: 'min',
@@ -317,6 +358,7 @@ export const nl: Translation = {
       title: 'Volume & Geluid',
       volume: 'Volume',
       test_sound: 'Lokaliseren',
+      locate_desc: 'Play a sound to find the robot',
       muted: 'Gedempt',
       voice_assistant: 'Spraakassistent',
       voice_assistant_desc: 'Spraakmeldingen en feedback inschakelen',
@@ -364,6 +406,8 @@ export const nl: Translation = {
       auto_mount_mop_desc: 'Automatisch dweilpad bevestigen wanneer nodig',
       auto_recleaning: 'Auto her-reiniging',
       auto_recleaning_desc: 'Automatisch gemiste gebieden opnieuw reinigen',
+      dynamic_obstacle_cleaning: 'Dynamic Obstacle Cleaning',
+      dynamic_obstacle_cleaning_desc: 'Re-clean areas previously blocked by temporary obstacles',
       recleaning_off: 'Uit',
       recleaning_in_deep_mode: 'In diepe modus',
       recleaning_in_all_modes: 'In alle modi',
@@ -520,6 +564,11 @@ export const nl: Translation = {
       mapping_actions: 'Kaartacties',
       start_mapping: 'Start kaartmaking',
       start_fast_mapping: 'Snelle kaartmaking',
+      backup_saved_map: 'Backup Map',
+      backup_saved_map_desc: 'Back up the current map to the cloud',
+      saved_maps: 'Saved Maps',
+      active: 'Active',
+      restore: 'Restore',
     },
   },
 };

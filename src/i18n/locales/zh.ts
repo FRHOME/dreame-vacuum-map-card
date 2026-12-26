@@ -40,6 +40,9 @@ export const zh: Translation = {
     spot_overlay_add: '点击地图添加清洁点，点击标记可将其移除。',
     clear_spots: '清除所有清洁点',
     remove_spot: '移除清洁点',
+    clear_goto: 'Clear target',
+    goto_overlay_create: 'Tap the map to choose a destination point',
+    goto_overlay_ready: 'Tap the map to move the destination, or press Go To',
     switch_to_list: '切换到列表视图',
     switch_to_map: '切换到地图视图',
     room_list_overlay: '点击房间进行选择',
@@ -57,6 +60,7 @@ export const zh: Translation = {
     all: '全局', // 对应全屋
     zone: '划区', // 对应自定义区域
     spot: '定点',
+    goto: 'Go To',
   },
 
   // Action Buttons (操作按钮)
@@ -68,6 +72,7 @@ export const zh: Translation = {
     select_rooms: '选择房间',
     zone_clean: '划区清洁',
     spot_clean: '定点清洁',
+    goto: 'Go to Point',
     pause: '暂停',
     resume: '继续',
     stop: '停止',
@@ -97,6 +102,10 @@ export const zh: Translation = {
     cannot_determine_map: '无法获取地图尺寸',
     select_zone_first: '请先在地图上划定一个区域',
     select_spot_first: '请在地图上选择清洁点',
+    starting_goto: 'Sending vacuum to destination',
+    select_goto_first: 'Please select a destination point on the map',
+    obstacle_ignored: 'Obstacle marked as ignored',
+    obstacle_unignored: 'Obstacle no longer ignored',
   },
 
   // Room Selection Display (房间选择显示)
@@ -141,6 +150,7 @@ export const zh: Translation = {
     action_failed: '操作失败，请重试。',
     delete_confirmation: '删除“{{name}}”？此操作无法撤销。',
     unavailable: '扫地机器人离线时无法使用快捷指令。',
+    reload: 'Reload shortcuts',
   },
 
   dock_popup: {
@@ -150,6 +160,10 @@ export const zh: Translation = {
     used_water_tank: '污水箱',
     dust_bag: '集尘袋',
     detergent: '清洁剂',
+    hot_water: 'Hot Water',
+    base_status: 'Base Station',
+    drainage: 'Drainage',
+    drying_status: 'Drying: {{progress}}% · {{minutes}} min left',
   },
 
   // Custom Mode (自定义模式)
@@ -199,6 +213,13 @@ export const zh: Translation = {
     select_room: '选择房间',
     settings_for: '{{room}}设置',
     no_rooms: '没有可用的房间',
+    cleaning_order: 'Cleaning Order',
+    floor_material: 'Floor Material',
+    floor_direction: 'Floor Direction',
+    visibility: 'Visibility',
+    rename_room: 'Rename room',
+    show_hidden_rooms: 'Show hidden rooms ({{count}})',
+    hide_hidden_rooms: 'Hide hidden rooms',
   },
 
   // CleanGenius Mode (智能托管模式)
@@ -213,9 +234,29 @@ export const zh: Translation = {
     status: '状态',
     area: '面积',
     time: '时间',
+    alert_problem: 'Vacuum reported a problem',
+    alert_maintenance: 'Maintenance required',
+    drying_progress: 'Drying {{progress}}% · {{minutes}} min left',
   },
 
   // Units (单位)
+  obstacles: {
+    show: 'Show AI obstacles',
+    hide: 'Hide AI obstacles',
+    ignore: 'Ignore obstacle',
+    unignore: 'Stop ignoring obstacle',
+  },
+
+  history: {
+    title: 'Cleaning History',
+    count: '{{count}} sessions',
+    empty: 'No cleaning history available yet',
+    completed: 'Completed',
+    interrupted: 'Interrupted',
+    show_map: 'Show map',
+    hide_map: 'Hide map',
+  },
+
   units: {
     square_meters: '㎡',
     minutes: '分钟',
@@ -316,6 +357,7 @@ export const zh: Translation = {
       title: '音量与语音',
       volume: '音量',
       test_sound: '寻找机器',
+      locate_desc: 'Play a sound to find the robot',
       muted: '已静音',
       voice_assistant: '语音助手',
       voice_assistant_desc: '启用语音播报和反馈',
@@ -363,6 +405,8 @@ export const zh: Translation = {
       auto_mount_mop_desc: '需要时自动安装拖布垫',
       auto_recleaning: '自动复清',
       auto_recleaning_desc: '自动重新清洁遗漏区域',
+      dynamic_obstacle_cleaning: 'Dynamic Obstacle Cleaning',
+      dynamic_obstacle_cleaning_desc: 'Re-clean areas previously blocked by temporary obstacles',
       recleaning_off: '关闭',
       recleaning_in_deep_mode: '深度模式',
       recleaning_in_all_modes: '所有模式',
@@ -519,6 +563,11 @@ export const zh: Translation = {
       mapping_actions: '建图操作',
       start_mapping: '开始建图',
       start_fast_mapping: '快速建图',
+      backup_saved_map: 'Backup Map',
+      backup_saved_map_desc: 'Back up the current map to the cloud',
+      saved_maps: 'Saved Maps',
+      active: 'Active',
+      restore: 'Restore',
     },
   },
 };

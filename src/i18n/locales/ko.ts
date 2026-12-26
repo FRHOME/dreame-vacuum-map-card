@@ -40,6 +40,9 @@ export const ko: Translation = {
     spot_overlay_add: '지도를 탭하여 지점을 추가하세요. 마커를 탭하면 제거됩니다.',
     clear_spots: '모든 지점 지우기',
     remove_spot: '지점 제거',
+    clear_goto: 'Clear target',
+    goto_overlay_create: 'Tap the map to choose a destination point',
+    goto_overlay_ready: 'Tap the map to move the destination, or press Go To',
     switch_to_list: '목록 보기로 전환',
     switch_to_map: '맵 보기로 전환',
     room_list_overlay: '청소할 방을 탭하여 선택하세요',
@@ -57,6 +60,7 @@ export const ko: Translation = {
     all: '전체',
     zone: '구역',
     spot: '지점',
+    goto: 'Go To',
   },
 
   // Action Buttons
@@ -68,6 +72,7 @@ export const ko: Translation = {
     select_rooms: '방 선택',
     zone_clean: '구역 청소',
     spot_clean: '지점 청소',
+    goto: 'Go to Point',
     pause: '일시 정지',
     resume: '재개',
     stop: '중지',
@@ -97,6 +102,10 @@ export const ko: Translation = {
     cannot_determine_map: '맵 크기를 확인할 수 없습니다',
     select_zone_first: '먼저 맵에서 구역을 선택해 주세요',
     select_spot_first: '지도에서 지점을 선택하세요',
+    starting_goto: 'Sending vacuum to destination',
+    select_goto_first: 'Please select a destination point on the map',
+    obstacle_ignored: 'Obstacle marked as ignored',
+    obstacle_unignored: 'Obstacle no longer ignored',
   },
 
   // Room Selection Display
@@ -141,6 +150,7 @@ export const ko: Translation = {
     action_failed: '작업에 실패했습니다. 다시 시도하세요.',
     delete_confirmation: '“{{name}}”을(를) 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.',
     unavailable: '로봇 청소기가 오프라인일 때는 단축키를 사용할 수 없습니다.',
+    reload: 'Reload shortcuts',
   },
 
   dock_popup: {
@@ -150,6 +160,10 @@ export const ko: Translation = {
     used_water_tank: '오수통',
     dust_bag: '먼지 봉투',
     detergent: '세제',
+    hot_water: 'Hot Water',
+    base_status: 'Base Station',
+    drainage: 'Drainage',
+    drying_status: 'Drying: {{progress}}% · {{minutes}} min left',
   },
 
   // Custom Mode
@@ -199,6 +213,13 @@ export const ko: Translation = {
     select_room: '방 선택',
     settings_for: '{{room}} 설정',
     no_rooms: '사용 가능한 방이 없습니다',
+    cleaning_order: 'Cleaning Order',
+    floor_material: 'Floor Material',
+    floor_direction: 'Floor Direction',
+    visibility: 'Visibility',
+    rename_room: 'Rename room',
+    show_hidden_rooms: 'Show hidden rooms ({{count}})',
+    hide_hidden_rooms: 'Hide hidden rooms',
   },
 
   // CleanGenius Mode
@@ -213,9 +234,29 @@ export const ko: Translation = {
     status: '상태',
     area: '면적',
     time: '시간',
+    alert_problem: 'Vacuum reported a problem',
+    alert_maintenance: 'Maintenance required',
+    drying_progress: 'Drying {{progress}}% · {{minutes}} min left',
   },
 
   // Units
+  obstacles: {
+    show: 'Show AI obstacles',
+    hide: 'Hide AI obstacles',
+    ignore: 'Ignore obstacle',
+    unignore: 'Stop ignoring obstacle',
+  },
+
+  history: {
+    title: 'Cleaning History',
+    count: '{{count}} sessions',
+    empty: 'No cleaning history available yet',
+    completed: 'Completed',
+    interrupted: 'Interrupted',
+    show_map: 'Show map',
+    hide_map: 'Hide map',
+  },
+
   units: {
     square_meters: 'm²',
     minutes: '분',
@@ -316,6 +357,7 @@ export const ko: Translation = {
       title: '볼륨 및 사운드',
       volume: '볼륨',
       test_sound: '위치 찾기',
+      locate_desc: 'Play a sound to find the robot',
       muted: '음소거됨',
       voice_assistant: '음성 어시스턴트',
       voice_assistant_desc: '음성 안내 및 피드백 활성화',
@@ -363,6 +405,8 @@ export const ko: Translation = {
       auto_mount_mop_desc: '필요시 자동으로 물걸레 패드 장착',
       auto_recleaning: '자동 재청소',
       auto_recleaning_desc: '놓친 영역 자동 재청소',
+      dynamic_obstacle_cleaning: 'Dynamic Obstacle Cleaning',
+      dynamic_obstacle_cleaning_desc: 'Re-clean areas previously blocked by temporary obstacles',
       recleaning_off: '끔',
       recleaning_in_deep_mode: '딥 모드에서',
       recleaning_in_all_modes: '모든 모드에서',
@@ -519,6 +563,11 @@ export const ko: Translation = {
       mapping_actions: '매핑 작업',
       start_mapping: '매핑 시작',
       start_fast_mapping: '빠른 매핑',
+      backup_saved_map: 'Backup Map',
+      backup_saved_map_desc: 'Back up the current map to the cloud',
+      saved_maps: 'Saved Maps',
+      active: 'Active',
+      restore: 'Restore',
     },
   },
 };

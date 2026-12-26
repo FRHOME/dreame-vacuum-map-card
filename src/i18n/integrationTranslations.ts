@@ -1,3 +1,5 @@
+import { formatSelectOptionLabel, selectOptionKey } from '@/utils/converters';
+
 const INTEGRATION = 'dreame_vacuum';
 
 export function vacuumStatusKey(rawState: string): string {
@@ -6,6 +8,10 @@ export function vacuumStatusKey(rawState: string): string {
 
 export function entityNameKey(platform: string, key: string): string {
   return `component.${INTEGRATION}.entity.${platform}.${key}.name`;
+}
+
+export function entityStateKey(platform: string, key: string, state: string): string {
+  return `component.${INTEGRATION}.entity.${platform}.${key}.state.${selectOptionKey(state)}`;
 }
 
 export function formatFallbackStatus(rawState: string): string {
@@ -20,6 +26,14 @@ function lookup(resources: Record<string, string>, key: string): string | null {
 
 export function resolveStatusLabel(resources: Record<string, string>, rawState: string): string {
   return lookup(resources, vacuumStatusKey(rawState)) ?? formatFallbackStatus(rawState);
+}
+
+export function resolveSelectOptionLabel(resources: Record<string, string>, key: string, option: string): string {
+  return lookup(resources, entityStateKey('select', key, option)) ?? formatSelectOptionLabel(option);
+}
+
+export function resolveSensorStateLabel(resources: Record<string, string>, key: string, state: string): string {
+  return lookup(resources, entityStateKey('sensor', key, state)) ?? formatSelectOptionLabel(state);
 }
 
 export function resolveEntityLabel({

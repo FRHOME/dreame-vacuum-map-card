@@ -175,11 +175,6 @@ export const QUICK_ACTIONS_SECTION: SectionDefinition = {
       'settings.station_controls.water_tank_draining_desc'
     ),
     btn(
-      'BASE_STATION_CLEANING',
-      'settings.station_controls.base_station_cleaning',
-      'settings.station_controls.base_station_cleaning_desc'
-    ),
-    btn(
       'EMPTY_WATER_TANK',
       'settings.station_controls.empty_water_tank',
       'settings.station_controls.empty_water_tank_desc'
@@ -232,6 +227,11 @@ export const FLOOR_SETTINGS_SECTION: SectionDefinition = {
     sw('LARGE_PARTICLES_BOOST', 'settings.floor.large_particles_boost', 'settings.floor.large_particles_boost_desc'),
     sw('PET_FOCUSED_CLEANING', 'settings.floor.pet_focused_cleaning', 'settings.floor.pet_focused_cleaning_desc'),
     sel('AUTO_RECLEANING', 'settings.floor.auto_recleaning', 'settings.floor.auto_recleaning_desc'),
+    sw(
+      'DYNAMIC_OBSTACLE_CLEANING',
+      'settings.floor.dynamic_obstacle_cleaning',
+      'settings.floor.dynamic_obstacle_cleaning_desc'
+    ),
     sel(
       'LOW_LYING_AREA_FREQUENCY',
       'settings.floor.low_lying_area_frequency',
@@ -268,6 +268,11 @@ export const VOLUME_SECTION: SectionDefinition = {
       parentKey: 'voice_assistant',
     }),
     sw(
+      'STREAMING_VOICE_PROMPT',
+      'settings.volume.streaming_voice_prompt',
+      'settings.volume.streaming_voice_prompt_desc'
+    ),
+    sel(
       'STREAMING_VOICE_PROMPT',
       'settings.volume.streaming_voice_prompt',
       'settings.volume.streaming_voice_prompt_desc'
@@ -395,6 +400,7 @@ export const MAP_SETTINGS_SECTION: SectionDefinition = {
     sel('MAP_ROTATION', 'settings.map.rotation', 'settings.map.rotation_desc'),
     btn('START_MAPPING', 'settings.map.start_mapping', undefined, { confirm: true }),
     btn('START_FAST_MAPPING', 'settings.map.start_fast_mapping', undefined, { confirm: true }),
+    btn('BACKUP_SAVED_MAP', 'settings.map.backup_saved_map', 'settings.map.backup_saved_map_desc'),
   ],
 };
 

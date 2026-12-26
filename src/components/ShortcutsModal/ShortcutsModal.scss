@@ -21,6 +21,39 @@
     margin-bottom: 1rem;
   }
 
+  &__header-title {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__reload {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      color: var(--text-primary);
+      background: var(--surface-bg-hover);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+
+    svg {
+      width: 1.125rem;
+      height: 1.125rem;
+    }
+  }
+
   &__title,
   &__count {
     margin: 0;

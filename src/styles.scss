@@ -12,6 +12,7 @@
 @use './components/CleaningModeButton/CleaningModeButton.scss';
 @use './components/VacuumMap/VacuumPositionMarker.scss';
 @use './components/VacuumMap/VacuumMap.scss';
+@use './components/VacuumMap/ObstacleOverlay.scss';
 @use './components/VacuumMap/RoomListView.scss';
 @use './components/VacuumMap/MapControls.scss';
 @use './components/VacuumMap/RoomLabels.scss';
@@ -19,6 +20,7 @@
 @use './components/CleaningModeModal/CustomizeMode.scss';
 @use './components/RoomSelectionDisplay/RoomSelectionDisplay.scss';
 @use './components/ShortcutsModal/ShortcutsModal.scss';
+@use './components/HistoryModal/HistoryModal.scss';
 @use './components/DockPopup/DockPopup.scss';
 @use './components/SettingsPanel/EntityRenderers/EntityRenderers.scss';
 @use './components/SettingsPanel/sections/AIDetectionSection.scss';

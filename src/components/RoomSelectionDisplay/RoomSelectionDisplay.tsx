@@ -11,12 +11,19 @@ export function RoomSelectionDisplay({ selectedRooms }: RoomSelectionDisplayProp
     return null;
   }
 
-  const roomNames = Array.from(selectedRooms.values()).join(', ');
+  const rooms = Array.from(selectedRooms.entries());
 
   return (
     <div className="room-selection-display">
       <span className="room-selection-display__label">{t('room_display.selected_label')}</span>
-      <span className="room-selection-display__rooms">{roomNames}</span>
+      <span className="room-selection-display__rooms">
+        {rooms.map(([id, name], index) => (
+          <span key={id} className="room-selection-display__chip">
+            <span className="room-selection-display__order">{index + 1}</span>
+            <span>{name}</span>
+          </span>
+        ))}
+      </span>
     </div>
   );
 }

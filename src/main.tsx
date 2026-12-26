@@ -56,6 +56,7 @@ const CONFIG_FORM_SCHEMA: ConfigFormField[] = [
           { value: 'vacuum', label: 'Vacuum position' },
           { value: 'charger', label: 'Charger' },
           { value: 'room_labels', label: 'Room labels' },
+          { value: 'obstacles', label: 'AI obstacles' },
         ],
       },
     },

@@ -70,7 +70,7 @@ export function CustomMode({
   const { t } = useTranslation();
 
   const hasWetnessLevel = Boolean(entityIds.wetnessLevel);
-  const hasMopPadHumidity = Boolean(entityIds.mopPadHumidity);
+  const hasMopPadHumidity = Boolean(entityIds.mopPadHumidity) && !hasWetnessLevel;
   const hasWaterVolume = Boolean(entityIds.waterVolume) && !hasWetnessLevel && !hasMopPadHumidity;
   const hasSelfCleanFrequency = Boolean(entityIds.selfCleanFrequency);
   const hasCleaningRoute = Boolean(entityIds.cleaningRoute);
@@ -80,18 +80,25 @@ export function CustomMode({
   const suctionAttributeList = publishedOptionList(entity.attributes.suction_level_list);
   const fanSpeedList = publishedOptionList(entity.attributes.fan_speed_list);
   const fanSpeed = typeof entity.attributes.fan_speed === 'string' ? entity.attributes.fan_speed : '';
-  const waterDisplay = usePublishedSelect(waterVolumeList, publishedOptionList(entity.attributes.water_volume_list));
+  const waterDisplay = usePublishedSelect(
+    waterVolumeList,
+    publishedOptionList(entity.attributes.water_volume_list),
+    entityIds.waterVolume
+  );
   const humidityDisplay = usePublishedSelect(
     mopPadHumidityList,
-    publishedOptionList(entity.attributes.mop_pad_humidity_list)
+    publishedOptionList(entity.attributes.mop_pad_humidity_list),
+    entityIds.mopPadHumidity
   );
   const routeDisplay = usePublishedSelect(
     cleaningRouteList,
-    publishedOptionList(entity.attributes.cleaning_route_list)
+    publishedOptionList(entity.attributes.cleaning_route_list),
+    entityIds.cleaningRoute
   );
   const frequencyDisplay = usePublishedSelect(
     selfCleanFrequencyList,
-    publishedOptionList(entity.attributes.self_clean_frequency_list)
+    publishedOptionList(entity.attributes.self_clean_frequency_list),
+    entityIds.selfCleanFrequency
   );
 
   const handleCleaningModeSelect = onCleaningModeSelect ?? setSelectOption;

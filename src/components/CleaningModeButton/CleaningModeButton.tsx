@@ -87,12 +87,12 @@ export function CleaningModeButton({
           x{repeatCount}
         </button>
       )}
-      {!isCleanGenius && onShortcutsClick && (
+      {onShortcutsClick && (
         <button
-          className={`cleaning-mode-button-wrapper__shortcuts ${secondaryDisabled ? 'cleaning-mode-button-wrapper__shortcuts--disabled' : ''}`}
+          className={`cleaning-mode-button-wrapper__shortcuts ${isInCleaningSession ? 'cleaning-mode-button-wrapper__shortcuts--disabled' : ''}`}
           onClick={handleShortcutsClick}
           title={t('cleaning_mode_button.view_shortcuts')}
-          disabled={secondaryDisabled}
+          disabled={isInCleaningSession}
         >
           {SHORTCUTS_ICON_SVG}
         </button>

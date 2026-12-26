@@ -40,6 +40,9 @@ export const zh_TW: Translation = {
     spot_overlay_add: '點擊地圖以新增清潔點，點擊標記即可移除。',
     clear_spots: '清除所有清潔點',
     remove_spot: '移除清潔點',
+    clear_goto: 'Clear target',
+    goto_overlay_create: 'Tap the map to choose a destination point',
+    goto_overlay_ready: 'Tap the map to move the destination, or press Go To',
     switch_to_list: '切換為清單檢視',
     switch_to_map: '切換為地圖檢視',
     room_list_overlay: '點擊房間以選取清潔',
@@ -57,6 +60,7 @@ export const zh_TW: Translation = {
     all: '全部',
     zone: '區域',
     spot: '定點',
+    goto: 'Go To',
   },
 
   // Action Buttons (操作按鈕)
@@ -68,6 +72,7 @@ export const zh_TW: Translation = {
     select_rooms: '選擇房間',
     zone_clean: '區域清潔',
     spot_clean: '定點清潔',
+    goto: 'Go to Point',
     pause: '暫停',
     resume: '繼續',
     stop: '停止',
@@ -97,6 +102,10 @@ export const zh_TW: Translation = {
     cannot_determine_map: '無法取得地圖尺寸',
     select_zone_first: '請先在地圖上選定一個區域',
     select_spot_first: '請先在地圖上選擇清潔點',
+    starting_goto: 'Sending vacuum to destination',
+    select_goto_first: 'Please select a destination point on the map',
+    obstacle_ignored: 'Obstacle marked as ignored',
+    obstacle_unignored: 'Obstacle no longer ignored',
   },
 
   // Room Selection Display (房間選擇顯示)
@@ -141,6 +150,7 @@ export const zh_TW: Translation = {
     action_failed: '捷徑操作失敗，請再試一次。',
     delete_confirmation: '刪除「{{name}}」？此操作無法復原。',
     unavailable: '掃地機器人離線時無法使用捷徑。',
+    reload: 'Reload shortcuts',
   },
 
   dock_popup: {
@@ -150,6 +160,10 @@ export const zh_TW: Translation = {
     used_water_tank: '污水箱',
     dust_bag: '集塵袋',
     detergent: '清潔劑',
+    hot_water: 'Hot Water',
+    base_status: 'Base Station',
+    drainage: 'Drainage',
+    drying_status: 'Drying: {{progress}}% · {{minutes}} min left',
   },
 
   // Custom Mode (自訂模式)
@@ -199,6 +213,13 @@ export const zh_TW: Translation = {
     select_room: '選擇房間',
     settings_for: '{{room}}設定',
     no_rooms: '無可用房間',
+    cleaning_order: 'Cleaning Order',
+    floor_material: 'Floor Material',
+    floor_direction: 'Floor Direction',
+    visibility: 'Visibility',
+    rename_room: 'Rename room',
+    show_hidden_rooms: 'Show hidden rooms ({{count}})',
+    hide_hidden_rooms: 'Hide hidden rooms',
   },
 
   // CleanGenius Mode (智慧管家模式)
@@ -213,9 +234,29 @@ export const zh_TW: Translation = {
     status: '狀態',
     area: '面積',
     time: '時間',
+    alert_problem: 'Vacuum reported a problem',
+    alert_maintenance: 'Maintenance required',
+    drying_progress: 'Drying {{progress}}% · {{minutes}} min left',
   },
 
   // Units (單位)
+  obstacles: {
+    show: 'Show AI obstacles',
+    hide: 'Hide AI obstacles',
+    ignore: 'Ignore obstacle',
+    unignore: 'Stop ignoring obstacle',
+  },
+
+  history: {
+    title: 'Cleaning History',
+    count: '{{count}} sessions',
+    empty: 'No cleaning history available yet',
+    completed: 'Completed',
+    interrupted: 'Interrupted',
+    show_map: 'Show map',
+    hide_map: 'Hide map',
+  },
+
   units: {
     square_meters: '㎡',
     minutes: '分鐘',
@@ -316,6 +357,7 @@ export const zh_TW: Translation = {
       title: '音量與語音',
       volume: '音量',
       test_sound: '尋找機器',
+      locate_desc: 'Play a sound to find the robot',
       muted: '已靜音',
       voice_assistant: '語音助理',
       voice_assistant_desc: '啟用語音播報與回饋',
@@ -363,6 +405,8 @@ export const zh_TW: Translation = {
       auto_mount_mop_desc: '需要時自動安裝拖地墊',
       auto_recleaning: '自動補掃',
       auto_recleaning_desc: '自動重新清潔遺漏區域',
+      dynamic_obstacle_cleaning: 'Dynamic Obstacle Cleaning',
+      dynamic_obstacle_cleaning_desc: 'Re-clean areas previously blocked by temporary obstacles',
       recleaning_off: '關閉',
       recleaning_in_deep_mode: '深度模式',
       recleaning_in_all_modes: '所有模式',
@@ -519,6 +563,11 @@ export const zh_TW: Translation = {
       mapping_actions: '建圖操作',
       start_mapping: '開始建圖',
       start_fast_mapping: '快速建圖',
+      backup_saved_map: 'Backup Map',
+      backup_saved_map_desc: 'Back up the current map to the cloud',
+      saved_maps: 'Saved Maps',
+      active: 'Active',
+      restore: 'Restore',
     },
   },
 };

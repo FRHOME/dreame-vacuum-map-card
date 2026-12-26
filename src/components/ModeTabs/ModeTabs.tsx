@@ -84,7 +84,7 @@ export function ModeTabs({ selectedMode, areaSelectionMode, onModeChange, onArea
 
         {areaMenuOpened && (
           <div className="mode-tabs__menu" role="menu">
-            {(['zone', 'spot'] as const).map((mode) => (
+            {(['zone', 'spot', 'goto'] as const).map((mode) => (
               <button
                 key={mode}
                 type="button"

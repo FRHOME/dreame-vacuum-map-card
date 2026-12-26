@@ -1,4 +1,4 @@
-import { useRef, useState, useCallback, useEffect } from 'react';
+import { useRef, useState, useCallback, useEffect, useMemo } from 'react';
 import { TransformWrapper, TransformComponent, useControls } from 'react-zoom-pan-pinch';
 import type {
   AreaSelectionMode,
@@ -17,6 +17,9 @@ import { MapControls } from './MapControls';
 import { RoomListView } from './RoomListView';
 import { ZoneOverlay } from './ZoneOverlay';
 import { SpotOverlay } from './SpotOverlay';
+import { GotoOverlay } from './GotoOverlay';
+import { ObstacleOverlay } from './ObstacleOverlay';
+import { parseObstacles } from './obstacleUtils';
 import { VacuumPositionMarker } from './VacuumPositionMarker';
 import { ChargerMarker } from './ChargerMarker';
 import { RoomLabels } from './RoomLabels';
@@ -32,6 +35,9 @@ interface VacuumMapProps {
   onZoneChange: (zones: Zone[]) => void;
   spots: Spot[];
   onSpotsChange: (spots: Spot[]) => void;
+  gotoTarget: Spot | null;
+  onGotoTargetChange: (target: Spot | null) => void;
+  onToggleObstacleIgnore?: (x: number, y: number, ignored: boolean) => Promise<boolean>;
   onImageDimensionsChange?: (width: number, height: number, imageToken: string) => void;
   onImageError?: (imageToken: string) => void;
   defaultRoomView?: RoomViewMode;
@@ -42,10 +48,12 @@ function measurePicture(img: HTMLImageElement): PictureRect | null {
   return rect && { ...rect, left: img.offsetLeft + rect.left, top: img.offsetTop + rect.top };
 }
 
-// Separate component to access zoom controls via hook
 interface MapControlsWrapperProps {
   showViewToggle: boolean;
   showZoomControls: boolean;
+  showObstaclesToggle: boolean;
+  obstaclesVisible: boolean;
+  onToggleObstacles: () => void;
   viewMode: RoomViewMode;
   onViewToggle: () => void;
   isMapLocked: boolean;
@@ -56,6 +64,9 @@ interface MapControlsWrapperProps {
 function MapControlsWrapper({
   showViewToggle,
   showZoomControls,
+  showObstaclesToggle,
+  obstaclesVisible,
+  onToggleObstacles,
   viewMode,
   onViewToggle,
   isMapLocked,
@@ -64,7 +75,6 @@ function MapControlsWrapper({
 }: MapControlsWrapperProps) {
   const { zoomIn, zoomOut, resetTransform } = useControls();
 
-  // Pass resetTransform to parent via callback in effect
   useEffect(() => {
     onResetTransformReady(resetTransform);
   }, [resetTransform, onResetTransformReady]);
@@ -73,6 +83,9 @@ function MapControlsWrapper({
     <MapControls
       showViewToggle={showViewToggle}
       showZoomControls={showZoomControls}
+      showObstaclesToggle={showObstaclesToggle}
+      obstaclesVisible={obstaclesVisible}
+      onToggleObstacles={onToggleObstacles}
       viewMode={viewMode}
       onViewToggle={onViewToggle}
       onZoomIn={() => zoomIn()}
@@ -95,6 +108,9 @@ export function VacuumMap({
   onZoneChange,
   spots,
   onSpotsChange,
+  gotoTarget,
+  onGotoTargetChange,
+  onToggleObstacleIgnore,
   onImageDimensionsChange,
   onImageError,
   defaultRoomView = 'map',
@@ -119,25 +135,23 @@ export function VacuumMap({
     return () => observer.disconnect();
   }, []);
   const [roomViewMode, setRoomViewMode] = useState<RoomViewMode>(defaultRoomView);
+  const overlays = useMemo(() => config.map_overlays ?? [], [config.map_overlays]);
+  const [obstaclesVisible, setObstaclesVisible] = useState(() => overlays.includes('obstacles'));
   const mapLockedKey = vacuumStorageKey(STORAGE_KEY.MAP_LOCKED, config.entity);
 
-  // Map lock state - persisted to localStorage, default: locked
   const [isMapLocked, setIsMapLocked] = useState(() => {
     try {
       const stored = localStorage.getItem(mapLockedKey);
       return stored === null ? true : stored === 'true';
     } catch {
-      // localStorage not available
       return true;
     }
   });
 
-  // Callback to receive resetTransform from child component
   const handleResetTransformReady = useCallback((resetFn: () => void) => {
     resetTransformRef.current = resetFn;
   }, []);
 
-  // Handle lock toggle - reset transform when locking
   const handleToggleLock = useCallback(() => {
     const newLocked = !isMapLocked;
     if (newLocked && resetTransformRef.current) {
@@ -151,23 +165,31 @@ export function VacuumMap({
     }
   }, [isMapLocked, mapLockedKey]);
 
-  // Effective view mode: use user selection only in room mode, otherwise default
   const effectiveRoomViewMode = selectedMode === 'room' ? roomViewMode : defaultRoomView;
 
   const { rooms: parsedRooms, transform } = geometry;
 
-  // Extract vacuum and charger positions from map entity attributes
   const vacuumPosition = mapEntity?.attributes?.vacuum_position as VacuumPosition | undefined;
   const chargerPosition = mapEntity?.attributes?.charger_position as VacuumPosition | undefined;
+  const obstacles = useMemo(
+    () => parseObstacles(mapEntity?.attributes?.obstacles, mapEntity?.attributes?.obstacle_picture),
+    [mapEntity?.attributes?.obstacles, mapEntity?.attributes?.obstacle_picture]
+  );
 
-  // Determine if vacuum is currently cleaning (not docked)
+  const activeSegmentIds = useMemo(() => {
+    const raw = entity.attributes.active_segments;
+    if (!Array.isArray(raw) || (phase !== 'cleaning' && phase !== 'paused')) return new Set<number>();
+    return new Set(raw.filter((id): id is number => typeof id === 'number' && Number.isFinite(id)));
+  }, [entity.attributes.active_segments, phase]);
+
   const isCleaning = phase === 'cleaning';
 
-  const overlays = config.map_overlays ?? [];
   const hasDimensions = imageDimensions.width > 0 && imageDimensions.height > 0;
   const showVacuumMarker = overlays.includes('vacuum') && vacuumPosition && hasDimensions && transform;
   const showChargerMarker = overlays.includes('charger') && chargerPosition && hasDimensions && transform;
   const showRoomLabels = overlays.includes('room_labels') && hasDimensions && transform;
+  const showObstacles = obstaclesVisible && obstacles.length > 0 && hasDimensions && transform && pictureFrame;
+  const showActiveSegmentsOverlay = activeSegmentIds.size > 0 && hasDimensions && transform;
 
   const handleImageLoad = useCallback(
     (e: React.SyntheticEvent<HTMLImageElement>) => {
@@ -184,10 +206,7 @@ export function VacuumMap({
     if (mapUrl) onImageError?.(mapUrl);
   }, [mapUrl, onImageError]);
 
-  // Determine if panning should be enabled (disabled when locked or in zone mode for zone creation)
   const isPanningEnabled = !isMapLocked && selectedMode !== 'zone';
-
-  // Determine map container class
   const mapClassName = `vacuum-map${isMapLocked ? ' vacuum-map--locked' : ''}`;
 
   return (
@@ -217,6 +236,9 @@ export function VacuumMap({
           <MapControlsWrapper
             showViewToggle={selectedMode === 'room'}
             showZoomControls={selectedMode !== 'room' || effectiveRoomViewMode === 'map'}
+            showObstaclesToggle={obstacles.length > 0}
+            obstaclesVisible={obstaclesVisible}
+            onToggleObstacles={() => setObstaclesVisible((v) => !v)}
             viewMode={effectiveRoomViewMode}
             onViewToggle={() => setRoomViewMode((v) => (v === 'map' ? 'list' : 'map'))}
             isMapLocked={isMapLocked}
@@ -276,19 +298,19 @@ export function VacuumMap({
                 />
               )}
 
-              {selectedMode === 'room' &&
-                effectiveRoomViewMode === 'map' &&
-                roomSelectionEnabled &&
-                imageDimensions.width > 0 &&
-                imageDimensions.height > 0 &&
+              {((selectedMode === 'room' && effectiveRoomViewMode === 'map' && roomSelectionEnabled) ||
+                showActiveSegmentsOverlay) &&
+                hasDimensions &&
                 transform && (
                   <RoomSegments
                     rooms={parsedRooms}
                     selectedRooms={selectedRooms}
+                    activeSegmentIds={activeSegmentIds}
                     onRoomToggle={onRoomToggle}
                     transform={transform}
                     imageWidth={imageDimensions.width}
                     imageHeight={imageDimensions.height}
+                    interactive={selectedMode === 'room' && effectiveRoomViewMode === 'map' && roomSelectionEnabled}
                   />
                 )}
 
@@ -300,14 +322,32 @@ export function VacuumMap({
                       onZonesChange={onZoneChange}
                       clearZoneLabel={t('vacuum_map.clear_zone')}
                     />
-                  ) : (
+                  ) : areaSelectionMode === 'spot' ? (
                     <SpotOverlay
                       spots={spots}
                       onSpotsChange={onSpotsChange}
                       clearAllLabel={t('vacuum_map.clear_spots')}
                       removeSpotLabel={t('vacuum_map.remove_spot')}
                     />
+                  ) : (
+                    <GotoOverlay
+                      target={gotoTarget}
+                      onTargetChange={onGotoTargetChange}
+                      clearLabel={t('vacuum_map.clear_goto')}
+                    />
                   )}
+                </div>
+              )}
+
+              {showObstacles && (
+                <div className="vacuum-map__picture-frame vacuum-map__picture-frame--passive" style={pictureFrame}>
+                  <ObstacleOverlay
+                    obstacles={obstacles}
+                    transform={transform}
+                    imageWidth={imageDimensions.width}
+                    imageHeight={imageDimensions.height}
+                    onToggleIgnore={onToggleObstacleIgnore}
+                  />
                 </div>
               )}
             </div>
@@ -342,6 +382,12 @@ export function VacuumMap({
       {selectedMode === 'zone' && areaSelectionMode === 'spot' && (
         <div className="vacuum-map__overlay">
           {spots.length > 0 ? t('vacuum_map.spot_overlay_add') : t('vacuum_map.spot_overlay_create')}
+        </div>
+      )}
+
+      {selectedMode === 'zone' && areaSelectionMode === 'goto' && (
+        <div className="vacuum-map__overlay">
+          {gotoTarget ? t('vacuum_map.goto_overlay_ready') : t('vacuum_map.goto_overlay_create')}
         </div>
       )}
     </div>

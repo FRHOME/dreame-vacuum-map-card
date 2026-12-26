@@ -38,6 +38,9 @@ export const en = {
     spot_overlay_add: 'Tap the map to add another spot. Tap a marker to remove it.',
     clear_spots: 'Clear all spots',
     remove_spot: 'Remove spot',
+    clear_goto: 'Clear target',
+    goto_overlay_create: 'Tap the map to choose a destination point',
+    goto_overlay_ready: 'Tap the map to move the destination, or press Go To',
     switch_to_list: 'Switch to list view',
     switch_to_map: 'Switch to map view',
     room_list_overlay: 'Tap rooms to select for cleaning',
@@ -55,6 +58,7 @@ export const en = {
     all: 'All',
     zone: 'Zone',
     spot: 'Spot',
+    goto: 'Go To',
   },
 
   // Action Buttons
@@ -66,6 +70,7 @@ export const en = {
     select_rooms: 'Select Rooms',
     zone_clean: 'Zone Clean',
     spot_clean: 'Spot Clean',
+    goto: 'Go to Point',
     pause: 'Pause',
     resume: 'Resume',
     stop: 'Stop',
@@ -91,10 +96,14 @@ export const en = {
     starting_room_clean_plural: 'Starting cleaning for {{count}} selected rooms',
     starting_zone_clean: 'Starting zone cleaning',
     starting_spot_clean: 'Starting spot cleaning',
+    starting_goto: 'Sending vacuum to destination',
     select_rooms_first: 'Please select rooms to clean first',
     cannot_determine_map: 'Cannot determine map dimensions',
     select_zone_first: 'Please select a zone on the map',
     select_spot_first: 'Please select a spot on the map',
+    select_goto_first: 'Please select a destination point on the map',
+    obstacle_ignored: 'Obstacle marked as ignored',
+    obstacle_unignored: 'Obstacle no longer ignored',
   },
 
   // Room Selection Display
@@ -139,6 +148,7 @@ export const en = {
     action_failed: 'The shortcut action failed. Please try again.',
     delete_confirmation: 'Delete “{{name}}”? This cannot be undone.',
     unavailable: 'Shortcuts are unavailable while the vacuum is offline.',
+    reload: 'Reload shortcuts',
   },
 
   dock_popup: {
@@ -148,6 +158,10 @@ export const en = {
     used_water_tank: 'Used Water Tank',
     dust_bag: 'Dust Bag',
     detergent: 'Detergent',
+    hot_water: 'Hot Water',
+    base_status: 'Base Station',
+    drainage: 'Drainage',
+    drying_status: 'Drying: {{progress}}% · {{minutes}} min left',
   },
 
   // Custom Mode
@@ -197,6 +211,13 @@ export const en = {
     select_room: 'Select Room',
     settings_for: '{{room}} Settings',
     no_rooms: 'No rooms available',
+    cleaning_order: 'Cleaning Order',
+    floor_material: 'Floor Material',
+    floor_direction: 'Floor Direction',
+    visibility: 'Visibility',
+    rename_room: 'Rename room',
+    show_hidden_rooms: 'Show hidden rooms ({{count}})',
+    hide_hidden_rooms: 'Hide hidden rooms',
   },
 
   // CleanGenius Mode
@@ -211,6 +232,26 @@ export const en = {
     status: 'Status',
     area: 'Area',
     time: 'Time',
+    alert_problem: 'Vacuum reported a problem',
+    alert_maintenance: 'Maintenance required',
+    drying_progress: 'Drying {{progress}}% · {{minutes}} min left',
+  },
+
+  obstacles: {
+    show: 'Show AI obstacles',
+    hide: 'Hide AI obstacles',
+    ignore: 'Ignore obstacle',
+    unignore: 'Stop ignoring obstacle',
+  },
+
+  history: {
+    title: 'Cleaning History',
+    count: '{{count}} sessions',
+    empty: 'No cleaning history available yet',
+    completed: 'Completed',
+    interrupted: 'Interrupted',
+    show_map: 'Show map',
+    hide_map: 'Hide map',
   },
 
   // Units
@@ -314,6 +355,7 @@ export const en = {
       title: 'Volume & Sound',
       volume: 'Volume',
       test_sound: 'Locate',
+      locate_desc: 'Play a sound to find the robot',
       muted: 'Muted',
       voice_assistant: 'Voice Assistant',
       voice_assistant_desc: 'Enable voice announcements and feedback',
@@ -361,6 +403,8 @@ export const en = {
       auto_mount_mop_desc: 'Automatically attach mop pad when needed',
       auto_recleaning: 'Auto Re-Cleaning',
       auto_recleaning_desc: 'Automatically re-clean missed areas',
+      dynamic_obstacle_cleaning: 'Dynamic Obstacle Cleaning',
+      dynamic_obstacle_cleaning_desc: 'Re-clean areas previously blocked by temporary obstacles',
       recleaning_off: 'Off',
       recleaning_in_deep_mode: 'In Deep Mode',
       recleaning_in_all_modes: 'In All Modes',
@@ -517,6 +561,11 @@ export const en = {
       mapping_actions: 'Mapping Actions',
       start_mapping: 'Start Mapping',
       start_fast_mapping: 'Fast Mapping',
+      backup_saved_map: 'Backup Map',
+      backup_saved_map_desc: 'Back up the current map to the cloud',
+      saved_maps: 'Saved Maps',
+      active: 'Active',
+      restore: 'Restore',
     },
   },
 };

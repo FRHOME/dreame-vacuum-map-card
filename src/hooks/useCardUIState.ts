@@ -6,7 +6,8 @@ import { logger } from '@/utils/logger';
 export type RepeatCount = 1 | 2 | 3;
 
 export function parseAreaSelectionMode(value: string | null): AreaSelectionMode {
-  return value === 'spot' ? 'spot' : 'zone';
+  if (value === 'spot' || value === 'goto') return value;
+  return 'zone';
 }
 
 function loadAreaSelectionMode(storageKey: string): AreaSelectionMode {
@@ -71,6 +72,7 @@ export function useCardUIState({ vacuumEntityId, defaultMode = DEFAULTS.MODE }: 
   const [selectedRooms, setSelectedRooms] = useState<Map<number, string>>(new Map());
   const [selectedZones, setSelectedZones] = useState<Zone[]>([]);
   const [selectedSpots, setSelectedSpots] = useState<Spot[]>([]);
+  const [gotoTarget, setGotoTarget] = useState<Spot | null>(null);
   const [modalOpened, setModalOpened] = useState(false);
   const [shortcutsModalOpened, setShortcutsModalOpened] = useState(false);
   const [settingsPanelOpened, setSettingsPanelOpened] = useState(false);
@@ -82,6 +84,7 @@ export function useCardUIState({ vacuumEntityId, defaultMode = DEFAULTS.MODE }: 
     setSelectedRooms(new Map());
     setSelectedZones([]);
     setSelectedSpots([]);
+    setGotoTarget(null);
   }, []);
 
   const handleAreaSelectionModeChange = useCallback(
@@ -91,6 +94,7 @@ export function useCardUIState({ vacuumEntityId, defaultMode = DEFAULTS.MODE }: 
       saveAreaSelectionMode(areaSelectionModeKey, mode);
       setSelectedZones([]);
       setSelectedSpots([]);
+      setGotoTarget(null);
     },
     [areaSelectionModeKey]
   );
@@ -155,6 +159,7 @@ export function useCardUIState({ vacuumEntityId, defaultMode = DEFAULTS.MODE }: 
     selectedRooms,
     selectedZones,
     selectedSpots,
+    gotoTarget,
     modalOpened,
     shortcutsModalOpened,
     settingsPanelOpened,
@@ -163,6 +168,7 @@ export function useCardUIState({ vacuumEntityId, defaultMode = DEFAULTS.MODE }: 
     setSelectedRooms,
     setSelectedZones: handleZoneChange,
     setSelectedSpots: handleSpotChange,
+    setGotoTarget,
     setModalOpened: handleModalOpen,
     setShortcutsModalOpened: handleShortcutsModalOpen,
     setSettingsPanelOpened: handleSettingsPanelOpen,

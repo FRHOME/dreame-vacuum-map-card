@@ -40,6 +40,9 @@ export const hu_HU: Translation = {
     spot_overlay_add: 'Koppints a térképre egy újabb pont hozzáadásához. Koppints a jelölőre az eltávolításához.',
     clear_spots: 'Összes pont törlése',
     remove_spot: 'Pont eltávolítása',
+    clear_goto: 'Clear target',
+    goto_overlay_create: 'Tap the map to choose a destination point',
+    goto_overlay_ready: 'Tap the map to move the destination, or press Go To',
     switch_to_list: 'Váltás lista nézetre',
     switch_to_map: 'Váltás térkép nézetre',
     room_list_overlay: 'Koppints a szobákra a takarításhoz való kijelöléshez',
@@ -57,6 +60,7 @@ export const hu_HU: Translation = {
     all: 'Mind',
     zone: 'Zóna',
     spot: 'Pont',
+    goto: 'Go To',
   },
 
   // Action Buttons
@@ -68,6 +72,7 @@ export const hu_HU: Translation = {
     select_rooms: 'Szobák kiválasztása',
     zone_clean: 'Zónatakarítás',
     spot_clean: 'Ponttakarítás',
+    goto: 'Go to Point',
     pause: 'Szünet',
     resume: 'Folytatás',
     stop: 'Leállítás',
@@ -97,6 +102,10 @@ export const hu_HU: Translation = {
     cannot_determine_map: 'Nem sikerült meghatározni a térkép méreteit',
     select_zone_first: 'Kérlek, előbb jelölj ki egy zónát a térképen',
     select_spot_first: 'Kérlek, előbb jelölj ki egy pontot a térképen',
+    starting_goto: 'Sending vacuum to destination',
+    select_goto_first: 'Please select a destination point on the map',
+    obstacle_ignored: 'Obstacle marked as ignored',
+    obstacle_unignored: 'Obstacle no longer ignored',
   },
 
   // Room Selection Display
@@ -141,6 +150,7 @@ export const hu_HU: Translation = {
     action_failed: 'A parancsikon művelete sikertelen. Próbáld újra.',
     delete_confirmation: 'Törlöd ezt: „{{name}}”? Ez nem vonható vissza.',
     unavailable: 'A parancsikonok nem érhetők el, amíg a porszívó offline.',
+    reload: 'Reload shortcuts',
   },
 
   dock_popup: {
@@ -150,6 +160,10 @@ export const hu_HU: Translation = {
     used_water_tank: 'Szennyvíztartály',
     dust_bag: 'Porzsák',
     detergent: 'Tisztítószer',
+    hot_water: 'Hot Water',
+    base_status: 'Base Station',
+    drainage: 'Drainage',
+    drying_status: 'Drying: {{progress}}% · {{minutes}} min left',
   },
 
   // Custom Mode
@@ -199,6 +213,13 @@ export const hu_HU: Translation = {
     select_room: 'Szoba kiválasztása',
     settings_for: '{{room}} Beállításai',
     no_rooms: 'Nincsenek elérhető szobák',
+    cleaning_order: 'Cleaning Order',
+    floor_material: 'Floor Material',
+    floor_direction: 'Floor Direction',
+    visibility: 'Visibility',
+    rename_room: 'Rename room',
+    show_hidden_rooms: 'Show hidden rooms ({{count}})',
+    hide_hidden_rooms: 'Hide hidden rooms',
   },
 
   // CleanGenius Mode
@@ -213,9 +234,29 @@ export const hu_HU: Translation = {
     status: 'Állapot',
     area: 'Terület',
     time: 'Idő',
+    alert_problem: 'Vacuum reported a problem',
+    alert_maintenance: 'Maintenance required',
+    drying_progress: 'Drying {{progress}}% · {{minutes}} min left',
   },
 
   // Units
+  obstacles: {
+    show: 'Show AI obstacles',
+    hide: 'Hide AI obstacles',
+    ignore: 'Ignore obstacle',
+    unignore: 'Stop ignoring obstacle',
+  },
+
+  history: {
+    title: 'Cleaning History',
+    count: '{{count}} sessions',
+    empty: 'No cleaning history available yet',
+    completed: 'Completed',
+    interrupted: 'Interrupted',
+    show_map: 'Show map',
+    hide_map: 'Hide map',
+  },
+
   units: {
     square_meters: 'm²',
     minutes: 'perc',
@@ -317,6 +358,7 @@ export const hu_HU: Translation = {
       title: 'Hangerő és hangok',
       volume: 'Hangerő',
       test_sound: 'Keresés',
+      locate_desc: 'Play a sound to find the robot',
       muted: 'Némítva',
       voice_assistant: 'Hangasszisztens',
       voice_assistant_desc: 'Hangos bemondások és visszajelzések engedélyezése',
@@ -364,6 +406,8 @@ export const hu_HU: Translation = {
       auto_mount_mop_desc: 'Felmosókorong automatikus csatlakoztatása szükség esetén',
       auto_recleaning: 'Automatikus újratakarítás',
       auto_recleaning_desc: 'Kimaradt területek automatikus újratakarítása',
+      dynamic_obstacle_cleaning: 'Dynamic Obstacle Cleaning',
+      dynamic_obstacle_cleaning_desc: 'Re-clean areas previously blocked by temporary obstacles',
       recleaning_off: 'Ki',
       recleaning_in_deep_mode: 'Mély üzemmódban',
       recleaning_in_all_modes: 'Minden üzemmódban',
@@ -520,6 +564,11 @@ export const hu_HU: Translation = {
       mapping_actions: 'Térképezési műveletek',
       start_mapping: 'Térképezés indítása',
       start_fast_mapping: 'Gyors térképezés',
+      backup_saved_map: 'Backup Map',
+      backup_saved_map_desc: 'Back up the current map to the cloud',
+      saved_maps: 'Saved Maps',
+      active: 'Active',
+      restore: 'Restore',
     },
   },
 };

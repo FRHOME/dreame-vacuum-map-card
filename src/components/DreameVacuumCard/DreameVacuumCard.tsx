@@ -6,6 +6,8 @@ import { ModeTabs } from '@/components/ModeTabs';
 import { ActionButtons } from '@/components/ActionButtons';
 import { CleaningModeModal } from '@/components/CleaningModeModal';
 import { ShortcutsModal } from '@/components/ShortcutsModal';
+import { HistoryModal } from '@/components/HistoryModal';
+import { DockPopup } from '@/components/DockPopup';
 import { SettingsPanel } from '@/components/SettingsPanel';
 import { RoomSelectionDisplay } from '@/components/RoomSelectionDisplay';
 import { Toast } from '@/components/common';
@@ -84,18 +86,19 @@ export function DreameVacuumCard({ hass, config }: DreameVacuumCardProps) {
   const isRtl = isRtlLanguage(language);
   const { t } = useTranslation(language);
 
-  // Track map image dimensions and the picture token those dimensions belong to
   const [imageDimensions, setImageDimensions] = useState<{ width: number; height: number } | null>(null);
   const [loadedImageKey, setLoadedImageKey] = useState<string | null>(null);
   const [failedImageToken, setFailedImageToken] = useState<string | null>(null);
+  const [dockPopupOpened, setDockPopupOpened] = useState(false);
+  const [historyModalOpened, setHistoryModalOpened] = useState(false);
 
-  // State management
   const {
     selectedMode,
     areaSelectionMode,
     selectedRooms,
     selectedZones,
     selectedSpots,
+    gotoTarget,
     modalOpened,
     shortcutsModalOpened,
     settingsPanelOpened,
@@ -104,6 +107,7 @@ export function DreameVacuumCard({ hass, config }: DreameVacuumCardProps) {
     setSelectedRooms,
     setSelectedZones,
     setSelectedSpots,
+    setGotoTarget,
     setModalOpened,
     setShortcutsModalOpened,
     setSettingsPanelOpened,
@@ -131,7 +135,6 @@ export function DreameVacuumCard({ hass, config }: DreameVacuumCardProps) {
   });
   const displayedGeometry = mapReady ? mapGeometry : { rooms: [], rotation: mapGeometry.rotation, transform: null };
 
-  // Check if vacuum is actively cleaning (state === 'cleaning' or started attribute)
   const isCleaning = entity ? entity.state === 'cleaning' || getAttr(entity.attributes.started, false) : false;
   const isSegmentCleaning = entity ? entity.attributes.segment_cleaning === true : false;
 
@@ -154,6 +157,7 @@ export function DreameVacuumCard({ hass, config }: DreameVacuumCardProps) {
     if (update.clearZone) {
       setSelectedZones([]);
       setSelectedSpots([]);
+      setGotoTarget(null);
     }
     if (update.rooms) {
       logger.debug('DreameVacuumCard', 'Updating room selection for the current floor', [...update.rooms.keys()]);
@@ -172,21 +176,28 @@ export function DreameVacuumCard({ hass, config }: DreameVacuumCardProps) {
     setSelectedRooms,
     setSelectedZones,
     setSelectedSpots,
+    setGotoTarget,
     setSelectedMode,
   ]);
 
-  // Reset repeat count when vacuum stops cleaning
   useEffect(() => {
     if (!isCleaning) {
       resetRepeatCount();
     }
   }, [isCleaning, resetRepeatCount]);
 
-  // Toast notifications
   const { toast, showToast, hideToast } = useToast();
 
-  // Vacuum services
-  const { handlePause, handleResume, handleStop, handleDock, handleClean, handleCleanSpots } = useVacuumServices({
+  const {
+    handlePause,
+    handleResume,
+    handleStop,
+    handleDock,
+    handleClean,
+    handleCleanSpots,
+    handleGoto,
+    handleSetObstacleIgnore,
+  } = useVacuumServices({
     hass,
     entityId: config.entity,
     mapEntityId,
@@ -195,7 +206,6 @@ export function DreameVacuumCard({ hass, config }: DreameVacuumCardProps) {
     onError: showToast,
   });
 
-  // Handle room toggle with toast
   const handleRoomToggleWithToast = useCallback(
     (roomId: number, roomName: string) => {
       const wasSelected = selectedRooms.has(roomId);
@@ -223,6 +233,12 @@ export function DreameVacuumCard({ hass, config }: DreameVacuumCardProps) {
         return;
       }
 
+      if (selectedMode === 'zone' && areaSelectionMode === 'goto') {
+        const success = await handleGoto(gotoTarget, imageDimensions?.width ?? 0, imageDimensions?.height ?? 0);
+        if (success) setGotoTarget(null);
+        return;
+      }
+
       await handleClean(
         selectedMode,
         selectedRooms,
@@ -240,16 +256,22 @@ export function DreameVacuumCard({ hass, config }: DreameVacuumCardProps) {
     selectedRooms,
     selectedZones,
     selectedSpots,
+    gotoTarget,
     imageDimensions,
     repeatCount,
     handleClean,
     handleCleanSpots,
+    handleGoto,
     setSelectedSpots,
+    setGotoTarget,
   ]);
 
-  // Memoized handlers for modal/panel open/close
   const handleSettingsOpen = useCallback(() => setSettingsPanelOpened(true), [setSettingsPanelOpened]);
   const handleSettingsClose = useCallback(() => setSettingsPanelOpened(false), [setSettingsPanelOpened]);
+  const handleDockOpen = useCallback(() => setDockPopupOpened(true), []);
+  const handleDockClose = useCallback(() => setDockPopupOpened(false), []);
+  const handleHistoryOpen = useCallback(() => setHistoryModalOpened(true), []);
+  const handleHistoryClose = useCallback(() => setHistoryModalOpened(false), []);
   const handleModalOpen = useCallback(() => setModalOpened(true), [setModalOpened]);
   const handleModalClose = useCallback(() => setModalOpened(false), [setModalOpened]);
   const handleShortcutsOpen = useCallback(() => setShortcutsModalOpened(true), [setShortcutsModalOpened]);
@@ -264,12 +286,10 @@ export function DreameVacuumCard({ hass, config }: DreameVacuumCardProps) {
     [mapFloor.imageToken, mapFloor.imageKey]
   );
 
-  // Error handling
   if (!entity) {
     return <div className="dreame-vacuum-card__error">{t('errors.entity_not_found', { entity: config.entity })}</div>;
   }
 
-  // Handle unavailable or unknown entity state
   if (entity.state === 'unavailable' || entity.state === 'unknown') {
     return (
       <div className="dreame-vacuum-card__error dreame-vacuum-card__error--unavailable">
@@ -281,8 +301,8 @@ export function DreameVacuumCard({ hass, config }: DreameVacuumCardProps) {
   const deviceName = config.title || entity.attributes.friendly_name || 'Dreame Vacuum';
   const effectiveMode = getEffectiveCleaningMode(entity, selectedMode);
   const mapMaxHeight = typeof config.map_height === 'number' ? `${config.map_height}px` : config.map_height;
+  const showRepeats = selectedMode !== 'all' && !(selectedMode === 'zone' && areaSelectionMode === 'goto');
 
-  // Check for shortcuts capability
   const hasShortcuts = (entity.attributes.capabilities ?? []).includes(CAPABILITY.SHORTCUTS);
   const diagnostic = mapDiagnostic({
     hasCamera: Boolean(mapEntityId && hass.states[mapEntityId]),
@@ -302,7 +322,12 @@ export function DreameVacuumCard({ hass, config }: DreameVacuumCardProps) {
       >
         <div className="dreame-vacuum-card__container">
           <div className="dreame-vacuum-card__header">
-            <Header deviceName={deviceName} onSettingsClick={handleSettingsOpen} />
+            <Header
+              deviceName={deviceName}
+              onSettingsClick={handleSettingsOpen}
+              onDockClick={handleDockOpen}
+              onHistoryClick={handleHistoryOpen}
+            />
 
             <MapSelector />
 
@@ -324,6 +349,9 @@ export function DreameVacuumCard({ hass, config }: DreameVacuumCardProps) {
               onZoneChange={setSelectedZones}
               spots={mapReady ? selectedSpots : []}
               onSpotsChange={setSelectedSpots}
+              gotoTarget={mapReady ? gotoTarget : null}
+              onGotoTargetChange={setGotoTarget}
+              onToggleObstacleIgnore={handleSetObstacleIgnore}
               onImageDimensionsChange={handleImageDimensionsChange}
               onImageError={setFailedImageToken}
               defaultRoomView={config.default_room_view}
@@ -334,7 +362,7 @@ export function DreameVacuumCard({ hass, config }: DreameVacuumCardProps) {
             <CleaningModeControls
               onClick={handleModalOpen}
               onShortcutsClick={hasShortcuts ? handleShortcutsOpen : undefined}
-              onRepeatClick={cycleRepeatCount}
+              onRepeatClick={showRepeats ? cycleRepeatCount : undefined}
               repeatCount={repeatCount}
             />
 
@@ -353,6 +381,7 @@ export function DreameVacuumCard({ hass, config }: DreameVacuumCardProps) {
                 areaSelectionMode={areaSelectionMode}
                 selectedRoomsCount={selectedRooms.size}
                 selectedSpotsCount={selectedSpots.length}
+                hasGotoTarget={gotoTarget !== null}
                 onClean={handleCleanAction}
                 onPause={handlePause}
                 onResume={handleResume}
@@ -366,6 +395,10 @@ export function DreameVacuumCard({ hass, config }: DreameVacuumCardProps) {
         <CleaningModeModal opened={modalOpened} onClose={handleModalClose} />
 
         <ShortcutsModal opened={shortcutsModalOpened} onClose={handleShortcutsClose} />
+
+        <DockPopup opened={dockPopupOpened} onClose={handleDockClose} />
+
+        <HistoryModal opened={historyModalOpened} onClose={handleHistoryClose} mapEntityId={mapEntityId} />
 
         <SettingsPanel opened={settingsPanelOpened} onClose={handleSettingsClose} />
 

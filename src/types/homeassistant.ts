@@ -49,7 +49,19 @@ export interface Room {
   y?: number;
 }
 
-export type MapOverlay = 'vacuum' | 'charger' | 'room_labels';
+export type MapOverlay = 'vacuum' | 'charger' | 'room_labels' | 'obstacles';
+
+export interface MapObstacle {
+  id: string;
+  x: number;
+  y: number;
+  type: string;
+  possibility?: number;
+  ignoreStatus?: string;
+  ignored: boolean;
+  room?: string;
+  pictureUrl?: string;
+}
 
 export interface HassConfig {
   entity: string;
@@ -97,7 +109,7 @@ export interface Hass {
 }
 
 export type CleaningSelectionMode = 'room' | 'all' | 'zone';
-export type AreaSelectionMode = 'zone' | 'spot';
+export type AreaSelectionMode = 'zone' | 'spot' | 'goto';
 export type CleaningStrategy = 'CleanGenius' | 'Custom';
 export type RoomViewMode = 'map' | 'list';
 

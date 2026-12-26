@@ -40,6 +40,9 @@ export const he: Translation = {
     spot_overlay_add: 'הקש על המפה כדי להוסיף נקודה. הקש על סמן כדי להסיר אותו.',
     clear_spots: 'נקה את כל הנקודות',
     remove_spot: 'הסר נקודה',
+    clear_goto: 'Clear target',
+    goto_overlay_create: 'Tap the map to choose a destination point',
+    goto_overlay_ready: 'Tap the map to move the destination, or press Go To',
     switch_to_list: 'עבור לתצוגת רשימה',
     switch_to_map: 'עבור לתצוגת מפה',
     room_list_overlay: 'לחץ על חדרים כדי לבחור לניקוי',
@@ -57,6 +60,7 @@ export const he: Translation = {
     all: 'הכל',
     zone: 'אזור',
     spot: 'נקודה',
+    goto: 'Go To',
   },
 
   // כפתורי פעולה
@@ -68,6 +72,7 @@ export const he: Translation = {
     select_rooms: 'בחר חדרים',
     zone_clean: 'ניקוי אזור',
     spot_clean: 'ניקוי נקודתי',
+    goto: 'Go to Point',
     pause: 'השהה',
     resume: 'המשך',
     stop: 'עצור',
@@ -97,6 +102,10 @@ export const he: Translation = {
     cannot_determine_map: 'לא ניתן לקבוע את מידות המפה',
     select_zone_first: 'אנא בחר אזור על המפה',
     select_spot_first: 'יש לבחור נקודה במפה',
+    starting_goto: 'Sending vacuum to destination',
+    select_goto_first: 'Please select a destination point on the map',
+    obstacle_ignored: 'Obstacle marked as ignored',
+    obstacle_unignored: 'Obstacle no longer ignored',
   },
 
   // תצוגת בחירת חדרים
@@ -141,6 +150,7 @@ export const he: Translation = {
     action_failed: 'הפעולה נכשלה. נסה שוב.',
     delete_confirmation: 'למחוק את „{{name}}”? לא ניתן לבטל פעולה זו.',
     unavailable: 'קיצורי הדרך אינם זמינים כאשר השואב אינו מחובר.',
+    reload: 'Reload shortcuts',
   },
 
   dock_popup: {
@@ -150,6 +160,10 @@ export const he: Translation = {
     used_water_tank: 'מיכל מים מלוכלכים',
     dust_bag: 'שקית אבק',
     detergent: 'חומר ניקוי',
+    hot_water: 'Hot Water',
+    base_status: 'Base Station',
+    drainage: 'Drainage',
+    drying_status: 'Drying: {{progress}}% · {{minutes}} min left',
   },
 
   // מצב מותאם אישית
@@ -199,6 +213,13 @@ export const he: Translation = {
     select_room: 'בחר חדר',
     settings_for: 'הגדרות {{room}}',
     no_rooms: 'אין חדרים זמינים',
+    cleaning_order: 'Cleaning Order',
+    floor_material: 'Floor Material',
+    floor_direction: 'Floor Direction',
+    visibility: 'Visibility',
+    rename_room: 'Rename room',
+    show_hidden_rooms: 'Show hidden rooms ({{count}})',
+    hide_hidden_rooms: 'Hide hidden rooms',
   },
 
   // מצב CleanGenius
@@ -213,9 +234,29 @@ export const he: Translation = {
     status: 'סטטוס',
     area: 'שטח',
     time: 'זמן',
+    alert_problem: 'Vacuum reported a problem',
+    alert_maintenance: 'Maintenance required',
+    drying_progress: 'Drying {{progress}}% · {{minutes}} min left',
   },
 
   // יחידות מידה
+  obstacles: {
+    show: 'Show AI obstacles',
+    hide: 'Hide AI obstacles',
+    ignore: 'Ignore obstacle',
+    unignore: 'Stop ignoring obstacle',
+  },
+
+  history: {
+    title: 'Cleaning History',
+    count: '{{count}} sessions',
+    empty: 'No cleaning history available yet',
+    completed: 'Completed',
+    interrupted: 'Interrupted',
+    show_map: 'Show map',
+    hide_map: 'Hide map',
+  },
+
   units: {
     square_meters: 'מ"ר',
     minutes: "דק'",
@@ -316,6 +357,7 @@ export const he: Translation = {
       title: 'עוצמת קול וצליל',
       volume: 'עוצמה',
       test_sound: 'אתר מכשיר',
+      locate_desc: 'Play a sound to find the robot',
       muted: 'מושתק',
       voice_assistant: 'עוזר קולי',
       voice_assistant_desc: 'הפעל הודעות קוליות ומשוב',
@@ -363,6 +405,8 @@ export const he: Translation = {
       auto_mount_mop_desc: 'הרכב אוטומטית את כרית המגב בעת הצורך',
       auto_recleaning: 'ניקוי חוזר אוטומטי',
       auto_recleaning_desc: 'נקה אוטומטית אזורים שהוחמצו',
+      dynamic_obstacle_cleaning: 'Dynamic Obstacle Cleaning',
+      dynamic_obstacle_cleaning_desc: 'Re-clean areas previously blocked by temporary obstacles',
       recleaning_off: 'כבוי',
       recleaning_in_deep_mode: 'במצב עמוק',
       recleaning_in_all_modes: 'בכל המצבים',
@@ -519,6 +563,11 @@ export const he: Translation = {
       mapping_actions: 'פעולות מיפוי',
       start_mapping: 'התחל מיפוי',
       start_fast_mapping: 'מיפוי מהיר',
+      backup_saved_map: 'Backup Map',
+      backup_saved_map_desc: 'Back up the current map to the cloud',
+      saved_maps: 'Saved Maps',
+      active: 'Active',
+      restore: 'Restore',
     },
   },
 };

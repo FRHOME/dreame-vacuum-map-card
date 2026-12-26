@@ -40,6 +40,9 @@ export const uk: Translation = {
     spot_overlay_add: 'Торкніться карти, щоб додати ще одну точку. Торкніться позначки, щоб її видалити.',
     clear_spots: 'Очистити всі точки',
     remove_spot: 'Видалити точку',
+    clear_goto: 'Clear target',
+    goto_overlay_create: 'Tap the map to choose a destination point',
+    goto_overlay_ready: 'Tap the map to move the destination, or press Go To',
     switch_to_list: 'Перейти до списку',
     switch_to_map: 'Перейти до карти',
     room_list_overlay: 'Натискайте кімнати, щоб вибрати їх для прибирання',
@@ -57,6 +60,7 @@ export const uk: Translation = {
     all: 'Уся площа',
     zone: 'Зона',
     spot: 'Точка',
+    goto: 'Go To',
   },
 
   // Кнопки дій
@@ -68,6 +72,7 @@ export const uk: Translation = {
     select_rooms: 'Вибрати кімнати',
     zone_clean: 'Прибрати зону',
     spot_clean: 'Прибрати точку',
+    goto: 'Go to Point',
     pause: 'Призупинити',
     resume: 'Продовжити',
     stop: 'Зупинити',
@@ -97,6 +102,10 @@ export const uk: Translation = {
     cannot_determine_map: 'Не вдалося визначити розміри карти',
     select_zone_first: 'Спочатку виберіть зону на карті',
     select_spot_first: 'Спочатку виберіть точку на карті',
+    starting_goto: 'Sending vacuum to destination',
+    select_goto_first: 'Please select a destination point on the map',
+    obstacle_ignored: 'Obstacle marked as ignored',
+    obstacle_unignored: 'Obstacle no longer ignored',
   },
 
   // Вибрані кімнати
@@ -141,6 +150,7 @@ export const uk: Translation = {
     action_failed: 'Дію сценарію не виконано. Спробуйте ще раз.',
     delete_confirmation: 'Видалити «{{name}}»? Цю дію не можна скасувати.',
     unavailable: 'Сценарії недоступні, коли робот офлайн.',
+    reload: 'Reload shortcuts',
   },
 
   dock_popup: {
@@ -150,6 +160,10 @@ export const uk: Translation = {
     used_water_tank: 'Бак брудної води',
     dust_bag: 'Мішок для пилу',
     detergent: 'Мийний засіб',
+    hot_water: 'Hot Water',
+    base_status: 'Base Station',
+    drainage: 'Drainage',
+    drying_status: 'Drying: {{progress}}% · {{minutes}} min left',
   },
 
   // Власний режим
@@ -199,6 +213,13 @@ export const uk: Translation = {
     select_room: 'Виберіть кімнату',
     settings_for: 'Налаштування: {{room}}',
     no_rooms: 'Немає доступних кімнат',
+    cleaning_order: 'Cleaning Order',
+    floor_material: 'Floor Material',
+    floor_direction: 'Floor Direction',
+    visibility: 'Visibility',
+    rename_room: 'Rename room',
+    show_hidden_rooms: 'Show hidden rooms ({{count}})',
+    hide_hidden_rooms: 'Hide hidden rooms',
   },
 
   // Режим CleanGenius
@@ -213,9 +234,29 @@ export const uk: Translation = {
     status: 'Стан',
     area: 'Площа',
     time: 'Час',
+    alert_problem: 'Vacuum reported a problem',
+    alert_maintenance: 'Maintenance required',
+    drying_progress: 'Drying {{progress}}% · {{minutes}} min left',
   },
 
   // Одиниці вимірювання
+  obstacles: {
+    show: 'Show AI obstacles',
+    hide: 'Hide AI obstacles',
+    ignore: 'Ignore obstacle',
+    unignore: 'Stop ignoring obstacle',
+  },
+
+  history: {
+    title: 'Cleaning History',
+    count: '{{count}} sessions',
+    empty: 'No cleaning history available yet',
+    completed: 'Completed',
+    interrupted: 'Interrupted',
+    show_map: 'Show map',
+    hide_map: 'Hide map',
+  },
+
   units: {
     square_meters: 'м²',
     minutes: 'хв',
@@ -317,6 +358,7 @@ export const uk: Translation = {
       title: 'Гучність і звук',
       volume: 'Гучність',
       test_sound: 'Знайти робот',
+      locate_desc: 'Play a sound to find the robot',
       muted: 'Без звуку',
       voice_assistant: 'Голосовий помічник',
       voice_assistant_desc: 'Увімкнути голосові повідомлення та підказки',
@@ -364,6 +406,8 @@ export const uk: Translation = {
       auto_mount_mop_desc: 'Автоматично встановлювати мопи за потреби',
       auto_recleaning: 'Автоматичне повторне прибирання',
       auto_recleaning_desc: 'Автоматично повторно прибирати пропущені ділянки',
+      dynamic_obstacle_cleaning: 'Dynamic Obstacle Cleaning',
+      dynamic_obstacle_cleaning_desc: 'Re-clean areas previously blocked by temporary obstacles',
       recleaning_off: 'Вимкнено',
       recleaning_in_deep_mode: 'У режимі глибокого прибирання',
       recleaning_in_all_modes: 'У всіх режимах',
@@ -520,6 +564,11 @@ export const uk: Translation = {
       mapping_actions: 'Створення карти',
       start_mapping: 'Почати створення карти',
       start_fast_mapping: 'Швидке створення карти',
+      backup_saved_map: 'Backup Map',
+      backup_saved_map_desc: 'Back up the current map to the cloud',
+      saved_maps: 'Saved Maps',
+      active: 'Active',
+      restore: 'Restore',
     },
   },
 };

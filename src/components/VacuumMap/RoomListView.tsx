@@ -10,8 +10,9 @@ interface RoomListViewProps {
 
 export function RoomListView({ rooms, selectedRooms, onRoomToggle }: RoomListViewProps) {
   const { t } = useTranslation();
+  const visibleRooms = rooms.filter((room) => room.visibility !== 'Hidden');
 
-  if (rooms.length === 0) {
+  if (visibleRooms.length === 0) {
     return (
       <div className="room-list-view">
         <div className="room-list-view__empty">{t('vacuum_map.no_rooms')}</div>
@@ -23,7 +24,7 @@ export function RoomListView({ rooms, selectedRooms, onRoomToggle }: RoomListVie
     <div className="room-list-view">
       <div className="room-list-view__header">{t('vacuum_map.room_list_overlay')}</div>
       <div className="room-list-view__list">
-        {rooms.map((room) => {
+        {visibleRooms.map((room) => {
           const isSelected = selectedRooms.has(room.id);
           return (
             <button

@@ -11,6 +11,7 @@ interface ActionButtonsProps {
   areaSelectionMode: AreaSelectionMode;
   selectedRoomsCount: number;
   selectedSpotsCount: number;
+  hasGotoTarget?: boolean;
   onClean: () => void;
   onPause: () => void;
   onResume: () => void;
@@ -23,6 +24,7 @@ export function ActionButtons({
   areaSelectionMode,
   selectedRoomsCount,
   selectedSpotsCount,
+  hasGotoTarget = false,
   onClean,
   onPause,
   onResume,
@@ -45,14 +47,18 @@ export function ActionButtons({
       case 'all':
         return t('actions.clean_all');
       case 'zone':
-        return t(areaSelectionMode === 'spot' ? 'actions.spot_clean' : 'actions.zone_clean');
+        if (areaSelectionMode === 'spot') return t('actions.spot_clean');
+        if (areaSelectionMode === 'goto') return t('actions.goto');
+        return t('actions.zone_clean');
       default:
         return t('actions.clean');
     }
   };
 
   const handleStop = () => onStop(stopAction);
-  const hasRequiredSelection = selectedMode !== 'zone' || areaSelectionMode !== 'spot' || selectedSpotsCount > 0;
+  const hasRequiredSelection =
+    selectedMode !== 'zone' ||
+    (areaSelectionMode === 'spot' ? selectedSpotsCount > 0 : areaSelectionMode === 'goto' ? hasGotoTarget : true);
   const handleDockClick = (): void => {
     if (opensDockPopup) {
       setDockPopupOpened(true);
